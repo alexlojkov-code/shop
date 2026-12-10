@@ -1,0 +1,101 @@
+{
+  "meta": {
+    "title": "shop — 3D sinovli qurilish materiallari",
+    "description": "Kafel, laminat, gulqogʻoz, boʻyoq, fasad va tom. Materiallarni xarid qilishdan oldin xonada yoki uyda sinab koʻring."
+  },
+  "nav": {
+    "catalog": "Katalog",
+    "visualizer": "Sinab koʻrish",
+    "cart": "Savat",
+    "login": "Kirish",
+    "account": "Kabinet",
+    "seller": "Sotuvchi kabineti",
+    "logout": "Chiqish",
+    "language": "Til",
+    "skip": "Asosiy qismga oʻtish"
+  },
+  "home": {
+    "eyebrow": "Qurilish va pardozlash materiallari · Toshkent",
+    "roomTitle": "Xonani pardozlash",
+    "roomText": "Pol, devor va shift: kafel, laminat, gulqogʻoz, boʻyoq.",
+    "houseTitle": "Fasad va tom",
+    "houseText": "Qoplama, suvoq, metall cherepitsa, yumshoq cherepitsa.",
+    "start": "Sinashni boshlash",
+    "soon": "Vizualizator 3-bosqichda paydo boʻladi",
+    "modes": "Uchta koʻrinish rejimi",
+    "mode2d": "2D — devorlar yoyilmasi",
+    "mode3d": "3D — erkin kamera",
+    "modeTop": "Yuqoridan — pol va tom rejasi",
+    "categories": "Turkumlar",
+    "productsCount": "{count, plural, other {# ta mahsulot}}",
+    "demoNote": "Hozir saytda demo mahsulotlar: narx va qoldiqlar shartli.",
+    "floor": "Pol",
+    "walls": "Devorlar",
+    "demoCaption": "Namunani bosing — xona sxemasidagi pol yoki devorlar darhol oʻzgaradi. Kafel va laminat haqiqiy oʻlchamda koʻrsatilgan.",
+    "mm": "mm",
+    "tryHint": "Namunani bosing"
+  },
+  "auth": {
+    "loginTitle": "Kirish",
+    "registerTitle": "Roʻyxatdan oʻtish",
+    "name": "Ism",
+    "email": "Elektron pochta",
+    "password": "Parol",
+    "passwordHint": "Kamida 8 ta belgi",
+    "loginSubmit": "Kirish",
+    "registerSubmit": "Akkaunt yaratish",
+    "toRegister": "Akkauntingiz yoʻqmi? Roʻyxatdan oʻting",
+    "toLogin": "Akkauntingiz bormi? Kiring",
+    "forgot": "Parolni unutdingizmi?",
+    "pending": "Kuting…",
+    "errorInvalid": "Pochta yoki parol notoʻgʻri",
+    "errorExists": "Bu pochta bilan foydalanuvchi allaqachon bor",
+    "errorWeak": "Parol juda qisqa — kamida 8 ta belgi kerak",
+    "errorRate": "Urinishlar juda koʻp. Bir daqiqa kutib, qayta urinib koʻring",
+    "errorGeneric": "Amalga oshmadi. Maʼlumotlarni tekshirib, qayta urinib koʻring",
+    "verifySent": "Pochtani tasdiqlash uchun {email} manziliga xat yubordik"
+  },
+  "account": {
+    "title": "Shaxsiy kabinet",
+    "hello": "Assalomu alaykum, {name}",
+    "role": "Rol",
+    "roles": {
+      "buyer": "Xaridor",
+      "seller": "Sotuvchi",
+      "admin": "Administrator"
+    },
+    "orders": "Buyurtmalar",
+    "ordersEmpty": "Hozircha buyurtmalar yoʻq. Materiallarni vizualizatorda yoki katalogda tanlang.",
+    "projects": "Saqlangan xona va uylar",
+    "projectsEmpty": "Hozircha saqlangan loyihalar yoʻq."
+  },
+  "seller": {
+    "title": "Sotuvchi kabineti",
+    "intro": "Bu yerda buyurtmalar, mahsulotlar, qoldiqlar va bazani import qilish paydo boʻladi (5-bosqich)."
+  },
+  "admin": {
+    "title": "Boshqaruv",
+    "intro": "Yashirin panel. Boʻlimlar 5-bosqichda paydo boʻladi.",
+    "stats": "Hozir bazada",
+    "db": "Maʼlumotlar bazasi"
+  },
+  "footer": {
+    "rights": "Demo versiya. Narxlar soʻmda koʻrsatilgan.",
+    "contacts": "Kontaktlar"
+  },
+  "unit": {
+    "m2": "m²",
+    "m": "m",
+    "pcs": "dona",
+    "pack": "qadoq",
+    "roll": "rulon",
+    "sheet": "list",
+    "l": "l",
+    "kg": "kg"
+  },
+  "notFound": {
+    "title": "Sahifa topilmadi",
+    "text": "Havola eskirgan boʻlishi mumkin. Bosh sahifa yoki katalogdan boshlang.",
+    "home": "Bosh sahifaga"
+  }
+}

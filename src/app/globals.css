@@ -1,0 +1,56 @@
+@import "tailwindcss";
+
+/*
+ * Дизайн-токены. Бренда пока нет — когда появится, меняются только эти переменные.
+ * Тема: «образцы на стенде» — бетон, швы затирки, размеры в мм, жёлтый рулетки для выделения.
+ */
+:root {
+  --paper: #e9ecea;      /* бетонный фон */
+  --panel: #f6f7f6;      /* поверхность карточек и форм */
+  --ink: #1e2422;        /* основной текст, кнопки */
+  --ink-soft: #4d5552;   /* вторичный текст */
+  --grout: #c7ccc8;      /* швы, разделители */
+  --tape: #f2c230;       /* жёлтый рулетки: выбор, фокус */
+  --danger: #b3261e;
+  --ok: #2f6b3f;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #171b1a;
+    --panel: #202624;
+    --ink: #e7ebe9;
+    --ink-soft: #a7b0ac;
+    --grout: #343c39;
+    --tape: #f2c230;
+    --danger: #f2a49e;
+    --ok: #8fd19e;
+  }
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-panel: var(--panel);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-grout: var(--grout);
+  --color-tape: var(--tape);
+  --color-danger: var(--danger);
+  --color-ok: var(--ok);
+  --font-sans: var(--font-onest), system-ui, sans-serif;
+}
+
+html { -webkit-text-size-adjust: 100%; }
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-feature-settings: "tnum" 1;
+  -webkit-tap-highlight-color: transparent;
+}
+:focus-visible { outline: 3px solid var(--tape); outline-offset: 2px; border-radius: 4px; }
+::selection { background: var(--tape); color: #1e2422; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}
