@@ -83,7 +83,14 @@ export default async function ProductPage({ params }: Props) {
               packSize={p.packSize} sellUnit={sUnit} sellPrice={sPrice} stock={p.stock} />
           </div>
 
-          <p className="mt-6 text-sm text-ink-soft">{t("tryOn")}</p>
+          {visual && visual.surfaces.some((x) => x === "floor" || x === "wall" || x === "ceiling") ? (
+            <Link href={{ pathname: "/room", query: { product: p.slug } }}
+              className="mt-6 inline-flex items-center gap-2 rounded-lg border border-ink px-4 py-2.5 font-medium hover:bg-panel">
+              {(await getTranslations("room"))("tryOn")}
+            </Link>
+          ) : (
+            <p className="mt-6 text-sm text-ink-soft">{(await getTranslations("room"))("houseSoon")}</p>
+          )}
           {description && <div className="mt-6 max-w-[65ch] whitespace-pre-line leading-relaxed">{description}</div>}
           {p.isDemo && <p className="mt-6 text-xs text-ink-soft">{t("demo")}</p>}
         </div>

@@ -17,6 +17,7 @@ export async function Header() {
         </Link>
         <nav aria-label="main" className="flex items-center gap-0.5 text-sm sm:gap-2">
           <Link href="/catalog" className="rounded-md px-2.5 py-2 hover:bg-panel sm:px-3">{t("catalog")}</Link>
+          <Link href="/room" className="hidden rounded-md px-3 py-2 hover:bg-panel md:block">{t("visualizer")}</Link>
           <Link href="/cart" aria-label={t("cartCount", { count })} className="flex items-center gap-1.5 rounded-md px-2.5 py-2 hover:bg-panel sm:px-3">
             <span className="hidden sm:inline">{t("cart")}</span>
             <svg aria-hidden viewBox="0 0 24 24" className="size-5 sm:hidden" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M3 4h2l2.4 11h11.2L21 7H6.2" /><circle cx="9.5" cy="19" r="1.5" /><circle cx="17" cy="19" r="1.5" /></svg>

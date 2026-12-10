@@ -61,7 +61,7 @@ export default async function Home({ params }: { params: Promise<{ locale: "ru" 
 
         <div className="md:self-start">
           <div className="grid gap-3 sm:grid-cols-2">
-            <EntryCard title={t("roomTitle")} text={t("roomText")} soon={t("soon")} />
+            <EntryCard title={t("roomTitle")} text={t("roomText")} href="/room" cta={t("start")} />
             <EntryCard title={t("houseTitle")} text={t("houseText")} soon={t("soon")} />
           </div>
           <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-1 text-sm text-ink-soft" aria-label={t("modes")}>
@@ -96,7 +96,16 @@ export default async function Home({ params }: { params: Promise<{ locale: "ru" 
   );
 }
 
-function EntryCard({ title, text, soon }: { title: string; text: string; soon: string }) {
+function EntryCard({ title, text, soon, href, cta }: { title: string; text: string; soon?: string; href?: "/room"; cta?: string }) {
+  if (href) {
+    return (
+      <Link href={href} className="block rounded-xl border border-ink bg-panel p-4 transition-colors hover:bg-paper">
+        <h2 className="text-lg font-semibold">{title}</h2>
+        <p className="mt-1 text-sm leading-relaxed text-ink-soft">{text}</p>
+        <p className="mt-3 text-sm font-medium underline decoration-tape decoration-2 underline-offset-4">{cta}</p>
+      </Link>
+    );
+  }
   return (
     <div className="rounded-xl border border-grout bg-panel p-4">
       <h2 className="text-lg font-semibold">{title}</h2>
