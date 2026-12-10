@@ -6,7 +6,7 @@ import { Link, useRouter } from "@/i18n/navigation";
 
 type Mode = "login" | "register";
 
-export function AuthForm({ mode }: { mode: Mode }) {
+export function AuthForm({ mode, demoDb = false }: { mode: Mode; demoDb?: boolean }) {
   const t = useTranslations("auth");
   const locale = useLocale();
   const router = useRouter();
@@ -50,6 +50,7 @@ export function AuthForm({ mode }: { mode: Mode }) {
   return (
     <section className="mx-auto w-full max-w-sm px-4 py-12 sm:py-20">
       <h1 className="text-3xl font-semibold tracking-tight">{mode === "login" ? t("loginTitle") : t("registerTitle")}</h1>
+      {demoDb && <p role="note" className="mt-4 rounded-lg border border-tape bg-panel p-3 text-sm">{t("demoDbNotice")}</p>}
       {notice ? (
         <p role="status" className="mt-6 rounded-lg border border-grout bg-panel p-4">{notice}</p>
       ) : (

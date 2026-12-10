@@ -53,7 +53,8 @@
     "errorWeak": "Parol juda qisqa — kamida 8 ta belgi kerak",
     "errorRate": "Urinishlar juda koʻp. Bir daqiqa kutib, qayta urinib koʻring",
     "errorGeneric": "Amalga oshmadi. Maʼlumotlarni tekshirib, qayta urinib koʻring",
-    "verifySent": "Pochtani tasdiqlash uchun {email} manziliga xat yubordik"
+    "verifySent": "Pochtani tasdiqlash uchun {email} manziliga xat yubordik",
+    "demoDbNotice": "Bu demo versiya: saytda hozircha vaqtinchalik baza, kirish barqaror ishlamaydi. Doimiy baza keyingi bosqichda ulanadi."
   },
   "account": {
     "title": "Shaxsiy kabinet",
