@@ -12,5 +12,5 @@ node server.mjs
 
 ## Деплой
 
-- Боевой сайт — Vercel: каждый push в `main` публикует автоматически.
-- Демо — GitHub Pages (workflow `.github/workflows/pages.yml`).
+- Боевой сайт: https://shop-uz-store.vercel.app — Vercel, каждый push в `main` публикует автоматически.
+- Демо: https://alexlojkov-code.github.io/shop/ — GitHub Pages (workflow `.github/workflows/pages.yml`).
