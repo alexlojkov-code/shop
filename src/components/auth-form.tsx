@@ -3,10 +3,11 @@ import { useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { authClient } from "@/lib/auth-client";
 import { Link, useRouter } from "@/i18n/navigation";
+import { safeNext } from "@/lib/safe-next";
 
 type Mode = "login" | "register";
 
-export function AuthForm({ mode, demoDb = false }: { mode: Mode; demoDb?: boolean }) {
+export function AuthForm({ mode, demoDb = false, next }: { mode: Mode; demoDb?: boolean; next?: string }) {
   const t = useTranslations("auth");
   const locale = useLocale();
   const router = useRouter();
@@ -41,7 +42,7 @@ export function AuthForm({ mode, demoDb = false }: { mode: Mode; demoDb?: boolea
       setNotice(t("verifySent", { email }));
       return;
     }
-    router.push("/account");
+    router.push(safeNext(next));
     router.refresh();
   }
 
@@ -79,9 +80,12 @@ export function AuthForm({ mode, demoDb = false }: { mode: Mode; demoDb?: boolea
         </form>
       )}
       <p className="mt-6 text-sm">
-        <Link href={mode === "login" ? "/register" : "/login"} className="underline underline-offset-4">
+        <Link href={{ pathname: mode === "login" ? "/register" : "/login", query: next ? { next } : {} }} className="underline underline-offset-4">
           {mode === "login" ? t("toRegister") : t("toLogin")}
         </Link>
+        {mode === "login" && (
+          <Link href="/forgot" className="ml-4 text-ink-soft underline underline-offset-4">{t("forgot")}</Link>
+        )}
       </p>
     </section>
   );

@@ -3,6 +3,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { db, dbReady, schema as s } from "@/db";
 import { tr } from "@/lib/money";
 import { HeroDemo, type Swatch } from "@/components/hero-demo";
+import { Link } from "@/i18n/navigation";
 
 /** По `perCategory` образцов из каждой категории, в порядке slugs. */
 async function loadSwatches(slugs: string[], locale: "ru" | "uz", perCategory: number): Promise<Swatch[]> {
@@ -74,16 +75,21 @@ export default async function Home({ params }: { params: Promise<{ locale: "ru" 
           <h2 className="text-2xl font-semibold tracking-tight">{t("categories")}</h2>
           <ul className="mt-6 grid grid-cols-1 gap-px overflow-hidden rounded-xl border border-grout bg-grout sm:grid-cols-2 lg:grid-cols-3">
             {cats.map((c) => (
-              <li key={c.slug} className="flex items-center gap-4 bg-panel p-4">
+              <li key={c.slug} className="bg-panel">
+                <Link href={{ pathname: "/catalog", query: { cat: c.slug } }} className="flex items-center gap-4 p-4 hover:bg-paper focus-visible:-outline-offset-4">
                 <span aria-hidden className="size-12 shrink-0 rounded-md border border-black/10" style={{ background: c.color ?? "var(--grout)" }} />
                 <span className="min-w-0">
                   <span className="block truncate font-medium">{tr(c.name, locale)}</span>
                   <span className="text-sm text-ink-soft">{t("productsCount", { count: c.count })}</span>
                 </span>
+                </Link>
               </li>
             ))}
           </ul>
-          <p className="mt-4 text-sm text-ink-soft">{t("demoNote")}</p>
+          <p className="mt-4 flex flex-wrap justify-between gap-3 text-sm text-ink-soft">
+            <span>{t("demoNote")}</span>
+            <Link href="/catalog" className="font-medium text-ink underline underline-offset-4">{t("allCatalog")}</Link>
+          </p>
         </div>
       </section>
     </>
