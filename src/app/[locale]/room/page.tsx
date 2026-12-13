@@ -16,7 +16,7 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
   const [{ locale }, sp] = await Promise.all([params, searchParams]);
   const t = await getTranslations({ locale, namespace: "room" });
   return {
-    title: `${t("title")} — shop`,
+    title: `${t("title")} — Velanto`,
     description: t("metaDescription"),
     robots: one(sp.p) ? { index: false } : undefined,
     alternates: { languages: { ru: "/ru/room", uz: "/uz/room" } },

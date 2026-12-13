@@ -43,3 +43,4 @@ next-env.d.ts
 # локальная база PGlite
 /.data/
 !.env.example
+public/_drafts/

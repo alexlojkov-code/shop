@@ -15,7 +15,7 @@ export function LangSwitch({ current, label }: { current: "ru" | "uz"; label: st
   const [pending, start] = useTransition();
 
   return (
-    <div role="group" aria-label={label} className="ml-1 flex rounded-md border border-grout p-0.5" aria-busy={pending}>
+    <div role="group" aria-label={label} className="ml-0.5 flex rounded-full border border-grout p-0.5 sm:ml-1" aria-busy={pending}>
       {LOCALES.map((l) => (
         <button
           key={l.code}
@@ -29,7 +29,7 @@ export function LangSwitch({ current, label }: { current: "ru" | "uz"; label: st
               router.replace({ pathname, params }, { locale: l.code });
             })
           }
-          className="min-w-9 rounded px-2 py-1.5 text-xs font-semibold aria-pressed:bg-ink aria-pressed:text-paper"
+          className="min-w-8 rounded-full px-1.5 py-1.5 text-xs sm:min-w-9 sm:px-2 font-semibold aria-pressed:bg-ink aria-pressed:text-paper"
         >
           {l.label}
         </button>

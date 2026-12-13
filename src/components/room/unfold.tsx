@@ -48,12 +48,12 @@ export function Unfold({ products, wallLabel, meters, label }: {
         const on = active.has(`wall${i}` as Surface);
         return (
           <g key={i} transform={`translate(${x} 0)`} onClick={() => setTarget(`wall${i}` as Surface)} className="cursor-pointer">
-            <rect width={len} height={H} fill={id && urls[id] ? `url(#pat-${id})` : "#ecebe7"} stroke={on ? "#f2c230" : "#2a302e"} strokeWidth={on ? 40 : 14} />
+            <rect width={len} height={H} fill={id && urls[id] ? `url(#pat-${id})` : "#ecebe7"} stroke={on ? "#fc6717" : "#2a302e"} strokeWidth={on ? 40 : 14} />
             {room.openings.filter((o) => o.wall === i).map((o) => (
               <rect key={o.id} x={o.offset * 1000} y={H - (o.sill + o.height) * 1000} width={o.width * 1000} height={o.height * 1000}
                 fill={o.kind === "window" ? "#cfe2ec" : "#8b6c50"} stroke="#2a302e" strokeWidth={10} />
             ))}
-            <text x={len / 2} y={-fs * 0.9} textAnchor="middle" fontSize={fs} fontWeight={600} fill="#1e2422">{wallLabel(i + 1)}</text>
+            <text x={len / 2} y={-fs * 0.9} textAnchor="middle" fontSize={fs} fontWeight={600} fill="#111111">{wallLabel(i + 1)}</text>
             <text x={len / 2} y={H + fs * 1.3} textAnchor="middle" fontSize={fs * 0.8} fill="#4d5552">{meters((len / 1000).toFixed(2).replace(".", ","))}</text>
           </g>
         );

@@ -44,7 +44,7 @@ export function KitClaimForm({ slug, defaultPhone }: { slug: string; defaultPhon
         </p>
       )}
       <button type="submit" disabled={pending}
-        className="w-full rounded-lg bg-ink px-5 py-3.5 font-medium text-paper transition-transform duration-150 ease-out active:scale-[0.98] motion-reduce:transition-none disabled:opacity-60">
+        className="w-full rounded-full bg-ink px-5 py-3.5 font-medium text-paper transition-transform duration-150 ease-out active:scale-[0.98] motion-reduce:transition-none disabled:opacity-60">
         {pending ? t("pending") : tk("claim")}
       </button>
     </form>
@@ -59,7 +59,7 @@ export function KitToCart({ items }: { items: { productId: number; qty: number }
   return (
     <div>
       <button disabled={pending} onClick={() => start(async () => setRes((await addManyToCart(items)).ok))}
-        className="w-full rounded-lg bg-ink px-5 py-3.5 font-medium text-paper disabled:opacity-60">{tk("toCart")}</button>
+        className="w-full rounded-full bg-ink px-5 py-3.5 font-medium text-paper disabled:opacity-60">{tk("toCart")}</button>
       <p aria-live="polite" className="mt-2 text-sm">
         {res === true && <Link href="/cart" className="underline underline-offset-4">{tk("added")}</Link>}
         {res === false && <span className="text-danger">{tk("addError")}</span>}

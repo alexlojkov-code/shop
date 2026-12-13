@@ -66,10 +66,10 @@ export function Studio({ initial, products: list, templates, token, shared, auth
   ];
 
   return (
-    <div className="mx-auto grid max-w-7xl gap-4 px-4 pb-12 pt-4 lg:grid-cols-[1fr_24rem] lg:gap-6">
+    <div className="mx-auto grid max-w-[90rem] gap-4 px-4 pb-12 pt-4 sm:px-6 lg:px-10 lg:grid-cols-[1fr_24rem] lg:gap-6">
       <div className="min-w-0">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h1 className="text-2xl font-semibold tracking-tight">{t("title")}</h1>
+          <h1 className="text-3xl font-extrabold leading-none tracking-[-0.04em] sm:text-4xl">{t("title")}</h1>
           <div role="group" aria-label={t("modes")} className="flex rounded-lg border border-grout bg-panel p-0.5">
             {modes.map((m) => {
               const disabled = m.id !== "2d" && webgl === false;
@@ -353,7 +353,7 @@ function EstimatePanel({ products, token, authed }: { products: Map<number, VisP
           <button disabled={pending} onClick={() => start(async () => {
             const r = await addManyToCart(lines.map((l) => ({ productId: l.p.id, qty: l.qty })));
             setCartMsg({ ok: r.ok, n: r.added });
-          })} className="w-full rounded-lg bg-ink px-4 py-3 font-medium text-paper transition-transform duration-150 ease-out active:scale-[0.98] motion-reduce:transition-none motion-reduce:active:scale-100 disabled:opacity-60">
+          })} className="w-full rounded-full bg-ink px-4 py-3 font-medium text-paper transition-transform duration-150 ease-out active:scale-[0.98] motion-reduce:transition-none motion-reduce:active:scale-100 disabled:opacity-60">
             {t("allToCart")}
           </button>
           <div aria-live="polite" className="text-sm">

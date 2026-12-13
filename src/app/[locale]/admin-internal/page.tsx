@@ -24,7 +24,7 @@ export default async function Admin({ params }: { params: Promise<{ locale: "ru"
 
   return (
     <section className="mx-auto max-w-4xl px-4 py-12">
-      <h1 className="text-3xl font-semibold tracking-tight">{t("title")}</h1>
+      <h1 className="text-[clamp(2.25rem,5vw,4rem)] font-extrabold leading-none tracking-[-0.045em]">{t("title")}</h1>
       <p className="mt-2 text-ink-soft">{t("intro")}</p>
       <h2 className="mt-8 font-semibold">{t("stats")}</h2>
       <dl className="mt-3 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-grout bg-grout sm:grid-cols-4">

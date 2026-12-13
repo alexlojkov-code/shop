@@ -20,7 +20,7 @@ export default async function Account({ params }: { params: Promise<{ locale: "r
 
   return (
     <section className="mx-auto max-w-3xl px-4 py-12">
-      <h1 className="text-3xl font-semibold tracking-tight">{t("title")}</h1>
+      <h1 className="text-[clamp(2.25rem,5vw,4rem)] font-extrabold leading-none tracking-[-0.045em]">{t("title")}</h1>
       <p className="mt-2 text-ink-soft">{t("hello", { name: user.name })}</p>
       <dl className="mt-6 grid grid-cols-[auto_1fr] gap-x-6 gap-y-2 text-sm">
         <dt className="text-ink-soft">Email</dt><dd className="break-all">{user.email}</dd>

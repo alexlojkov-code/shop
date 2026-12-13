@@ -56,7 +56,7 @@ export function CheckoutForm({ total, defaultPhone }: { total: string; defaultPh
       )}
 
       <button type="submit" disabled={pending}
-        className="w-full rounded-lg bg-ink px-5 py-3.5 font-medium text-paper transition-transform duration-150 ease-out active:scale-[0.98] disabled:opacity-60">
+        className="w-full rounded-full bg-ink px-5 py-3.5 font-medium text-paper transition-transform duration-150 ease-out active:scale-[0.98] disabled:opacity-60">
         {pending ? t("pending") : t("submit", { total })}
       </button>
     </form>

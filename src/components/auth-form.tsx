@@ -50,7 +50,7 @@ export function AuthForm({ mode, demoDb = false, next }: { mode: Mode; demoDb?: 
 
   return (
     <section className="mx-auto w-full max-w-sm px-4 py-12 sm:py-20">
-      <h1 className="text-3xl font-semibold tracking-tight">{mode === "login" ? t("loginTitle") : t("registerTitle")}</h1>
+      <h1 className="text-[clamp(2.25rem,5vw,4rem)] font-extrabold leading-none tracking-[-0.045em]">{mode === "login" ? t("loginTitle") : t("registerTitle")}</h1>
       {demoDb && <p role="note" className="mt-4 rounded-lg border border-tape bg-panel p-3 text-sm">{t("demoDbNotice")}</p>}
       {notice ? (
         <p role="status" className="mt-6 rounded-lg border border-grout bg-panel p-4">{notice}</p>
@@ -74,7 +74,7 @@ export function AuthForm({ mode, demoDb = false, next }: { mode: Mode; demoDb?: 
           </label>
           {error && <p role="alert" className="text-sm text-danger">{error}</p>}
           <button type="submit" disabled={pending}
-            className="w-full rounded-lg bg-ink px-4 py-3 font-medium text-paper transition-transform duration-150 ease-out active:scale-[0.98] disabled:opacity-60">
+            className="w-full rounded-full bg-ink px-4 py-3 font-medium text-paper transition-transform duration-150 ease-out active:scale-[0.98] disabled:opacity-60">
             {pending ? t("pending") : mode === "login" ? t("loginSubmit") : t("registerSubmit")}
           </button>
         </form>

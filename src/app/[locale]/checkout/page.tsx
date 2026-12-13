@@ -10,7 +10,7 @@ import { CheckoutForm } from "@/components/checkout-form";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: "ru" | "uz" }> }): Promise<Metadata> {
   const t = await getTranslations({ locale: (await params).locale, namespace: "checkout" });
-  return { title: `${t("title")} — shop`, robots: { index: false } };
+  return { title: `${t("title")} — Velanto`, robots: { index: false } };
 }
 
 export default async function Checkout({ params }: { params: Promise<{ locale: "ru" | "uz" }> }) {
@@ -24,10 +24,10 @@ export default async function Checkout({ params }: { params: Promise<{ locale: "
   if (!user) {
     return (
       <section className="mx-auto max-w-md px-4 py-16">
-        <h1 className="text-3xl font-semibold tracking-tight">{t("title")}</h1>
+        <h1 className="text-[clamp(2.25rem,5vw,4rem)] font-extrabold leading-none tracking-[-0.045em]">{t("title")}</h1>
         <p className="mt-4 text-ink-soft">{t("loginFirst")}</p>
         <div className="mt-6 flex flex-wrap gap-3">
-          <Link href={{ pathname: "/login", query: { next: "/checkout" } }} className="rounded-lg bg-ink px-5 py-3 font-medium text-paper">
+          <Link href={{ pathname: "/login", query: { next: "/checkout" } }} className="rounded-full bg-ink px-5 py-3 font-medium text-paper">
             {(await getTranslations("nav"))("login")}
           </Link>
           <Link href={{ pathname: "/register", query: { next: "/checkout" } }} className="rounded-lg border border-grout px-5 py-3 font-medium">
@@ -41,7 +41,7 @@ export default async function Checkout({ params }: { params: Promise<{ locale: "
   const total = formatUzs(cart.total, locale);
   return (
     <section className="mx-auto max-w-5xl px-4 pb-16 pt-8">
-      <h1 className="text-3xl font-semibold tracking-tight">{t("title")}</h1>
+      <h1 className="text-[clamp(2.25rem,5vw,4rem)] font-extrabold leading-none tracking-[-0.045em]">{t("title")}</h1>
       <div className="mt-6 grid gap-10 lg:grid-cols-[1fr_22rem]">
         <CheckoutForm total={total} defaultPhone={user.phone ? formatUzPhone(user.phone) : "+998 "} />
         <aside className="h-fit rounded-xl border border-grout bg-panel p-5 lg:order-last">

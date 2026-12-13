@@ -19,7 +19,7 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
   const cat = q.cat ? (await listCategories()).find((c) => c.slug === q.cat) : undefined;
   const col = q.col ? (await listCollections()).find((c) => c.slug === q.col) : undefined;
   const name = cat ?? col;
-  return { title: name ? `${tr(name.name, locale)} — shop` : `${t("title")} — shop` };
+  return { title: name ? `${tr(name.name, locale)} — Velanto` : `${t("title")} — Velanto` };
 }
 
 /** Ссылка на каталог с изменёнными параметрами (страница сбрасывается). */
@@ -94,15 +94,15 @@ export default async function Catalog({ params, searchParams }: Props) {
         {t("inStock")}
       </label>
       <div className="flex flex-wrap items-center gap-4">
-        <button className="rounded-lg bg-ink px-5 py-2.5 font-medium text-paper active:scale-[0.98]">{t("apply")}</button>
+        <button className="rounded-full bg-ink px-5 py-2.5 font-medium text-paper active:scale-[0.98]">{t("apply")}</button>
         {hasFilters && <Link href={href(q, { brands: [], min: undefined, max: undefined, inStock: false, q: undefined })} className="text-sm underline underline-offset-4">{t("reset")}</Link>}
       </div>
     </form>
   );
 
   return (
-    <div className="mx-auto max-w-6xl px-4 pb-16 pt-8">
-      <h1 className="text-3xl font-semibold tracking-tight">
+    <div className="mx-auto max-w-[90rem] px-4 sm:px-6 lg:px-10 pb-16 pt-8">
+      <h1 className="text-[clamp(2.25rem,5vw,4rem)] font-extrabold leading-none tracking-[-0.045em]">
         {current ? tr(current.name, locale) : col ? tr(col.name, locale) : t("title")}
       </h1>
       {current && col && <p className="mt-1 text-ink-soft">{t("inCollection", { name: tr(col.name, locale) })}</p>}

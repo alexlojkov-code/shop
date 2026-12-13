@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "shop — 3D sinovli qurilish materiallari",
+    "title": "Velanto — 3D sinovli qurilish materiallari",
     "description": "Kafel, laminat, gulqogʻoz, boʻyoq, fasad va tom. Materiallarni xarid qilishdan oldin xonada yoki uyda sinab koʻring."
   },
   "nav": {
@@ -29,7 +29,7 @@
     "modeTop": "Yuqoridan — pol va tom rejasi",
     "categories": "Turkumlar",
     "productsCount": "{count, plural, other {# ta mahsulot}}",
-    "demoNote": "Hozir saytda demo mahsulotlar: narx va qoldiqlar shartli.",
+    "demoNote": "Velanto mahsulotlari — velanto.uz narxlari bilan; plitka, laminat va boʻyoq — sinab koʻrish uchun demo.",
     "floor": "Pol",
     "walls": "Devorlar",
     "demoCaption": "Namunani bosing — xona sxemasidagi pol yoki devorlar darhol oʻzgaradi. Kafel va laminat haqiqiy oʻlchamda koʻrsatilgan.",
@@ -40,7 +40,15 @@
     "byTaskText": "Devor, pol, toʻsiq yoki hammom uchun kerakli materiallar va mahkamlagichlar bitta roʻyxatda.",
     "kit": "Toʻplam",
     "kitFree": "Aksiya: toʻplam bepul",
-    "kitCta": "Aksiya shartlari"
+    "kitCta": "Aksiya shartlari",
+    "heroL1": "Reja bilan",
+    "heroL2": "quring",
+    "heroText": "Knauf va Vetonit gipsokartoni, quruq aralashmalar, profillar va mahkamlagichlar — Toshkent boʻylab yetkazib berish. Pardozni xarid qilishdan oldin 3D’da sinab koʻring.",
+    "searchLabel": "Katalog boʻyicha qidirish",
+    "searchPlaceholder": "Rotband, gipsokarton, profil…",
+    "searchBtn": "Topish",
+    "videoTitle": "Pardozni xarid qilishdan oldin sinab koʻring",
+    "videoText": "Xona oʻlchamlarini kiriting, plitka, laminat, gulqogʻoz yoki boʻyoqni tanlang — natijani 2D, 3D yoki yuqoridan koʻring."
   },
   "auth": {
     "loginTitle": "Kirish",
@@ -91,7 +99,10 @@
   },
   "footer": {
     "rights": "Demo versiya. Narxlar soʻmda koʻrsatilgan.",
-    "contacts": "Kontaktlar"
+    "contacts": "Kontaktlar",
+    "about": "Knauf va Vetonit gipsokartoni, quruq aralashmalar, profillar va mahkamlagichlar — Toshkent boʻylab yetkazib berish.",
+    "menu": "Sayt boʻlimlari",
+    "hours": "Du–Ju, 09:00–20:00"
   },
   "unit": {
     "m2": "m²",

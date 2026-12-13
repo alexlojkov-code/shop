@@ -174,6 +174,8 @@ export async function listCollections() {
   return db.select({
     slug: s.collections.slug, name: s.collections.name,
     count: sql<number>`count(${s.products.id}) filter (where ${s.products.status} = 'active')::int`,
+    image: sql<string | null>`(select pi.url from collection_products cp2 join product_images pi on pi.product_id = cp2.product_id
+      where cp2.collection_id = "collections"."id" order by cp2.sort, pi.sort limit 1)`,
   })
     .from(s.collections)
     .leftJoin(s.collectionProducts, eq(s.collectionProducts.collectionId, s.collections.id))

@@ -79,7 +79,7 @@ export function BuyBox(p: Props) {
             <button type="button" aria-label="+1" onClick={() => setQty(String(Math.min(9999, (qtyOk ? qtyN : 0) + 1)))} className="px-4 text-lg">+</button>
           </div>
           <button type="submit" disabled={pending || out || !qtyOk}
-            className="flex-1 rounded-lg bg-ink px-5 py-3 font-medium text-paper transition-transform duration-150 ease-out active:scale-[0.98] disabled:opacity-50">
+            className="flex-1 rounded-full bg-ink px-5 py-3 font-medium text-paper transition-transform duration-150 ease-out active:scale-[0.98] disabled:opacity-50">
             {t("addToCart")}
           </button>
         </div>

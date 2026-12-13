@@ -5,7 +5,7 @@ import { sellPrice, sellUnit } from "@/lib/pricing";
 import { OrderError } from "./orders";
 
 export async function activeKits() {
-  return db.select({ slug: s.kits.slug, name: s.kits.name, priceUzs: s.kits.priceUzs, images: s.kits.images })
+  return db.select({ slug: s.kits.slug, name: s.kits.name, priceUzs: s.kits.priceUzs, oldPriceUzs: s.kits.oldPriceUzs, images: s.kits.images })
     .from(s.kits).where(eq(s.kits.active, true)).orderBy(asc(s.kits.id));
 }
 

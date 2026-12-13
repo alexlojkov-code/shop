@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!row) return {};
   const name = tr(row.p.name, locale);
   return {
-    title: `${name} — shop`,
+    title: `${name} — Velanto`,
     description: `${name}. ${formatUzs(row.p.priceUzs, locale)}`,
     alternates: { languages: { ru: `/ru/p/${slug}`, uz: `/uz/p/${slug}` } },
   };
@@ -50,7 +50,7 @@ export default async function ProductPage({ params }: Props) {
   const description = tr(p.description, locale);
 
   return (
-    <div className="mx-auto max-w-6xl px-4 pb-16 pt-6">
+    <div className="mx-auto max-w-[90rem] px-4 sm:px-6 lg:px-10 pb-16 pt-6">
       <nav aria-label="breadcrumbs" className="text-sm text-ink-soft">
         <ol className="flex flex-wrap gap-x-2">
           <li><Link href="/catalog" className="hover:text-ink">{tc("title")}</Link> /</li>
@@ -74,7 +74,7 @@ export default async function ProductPage({ params }: Props) {
 
         <div>
           {row.brand && <p className="text-sm text-ink-soft">{row.brand}{row.brandCountry ? `, ${row.brandCountry}` : ""}</p>}
-          <h1 className="mt-1 text-2xl font-semibold leading-tight tracking-tight text-balance [overflow-wrap:anywhere] sm:text-3xl">{name}</h1>
+          <h1 className="mt-1 text-3xl font-extrabold leading-[1.02] tracking-[-0.035em] text-balance [overflow-wrap:anywhere] sm:text-5xl">{name}</h1>
           <p className="mt-2 text-sm text-ink-soft">{t("sku")}: <span className="tabular-nums">{p.sku}</span></p>
 
           <p className="mt-5 text-3xl font-semibold tabular-nums">

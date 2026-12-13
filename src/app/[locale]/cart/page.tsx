@@ -9,7 +9,7 @@ import { Swatch } from "@/components/swatch";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: "ru" | "uz" }> }): Promise<Metadata> {
   const t = await getTranslations({ locale: (await params).locale, namespace: "cart" });
-  return { title: `${t("title")} — shop`, robots: { index: false } };
+  return { title: `${t("title")} — Velanto`, robots: { index: false } };
 }
 
 export default async function CartPage({ params }: { params: Promise<{ locale: "ru" | "uz" }> }) {
@@ -24,17 +24,17 @@ export default async function CartPage({ params }: { params: Promise<{ locale: "
   if (!cart.lines.length) {
     return (
       <section className="mx-auto max-w-3xl px-4 py-16">
-        <h1 className="text-3xl font-semibold tracking-tight">{t("title")}</h1>
+        <h1 className="text-[clamp(2.25rem,5vw,4rem)] font-extrabold leading-none tracking-[-0.045em]">{t("title")}</h1>
         <h2 className="mt-8 text-xl font-semibold">{t("emptyTitle")}</h2>
         <p className="mt-2 max-w-[52ch] text-ink-soft">{t("emptyText")}</p>
-        <Link href="/catalog" className="mt-6 inline-block rounded-lg bg-ink px-5 py-3 font-medium text-paper">{t("toCatalog")}</Link>
+        <Link href="/catalog" className="mt-6 inline-block rounded-full bg-ink px-5 py-3 font-medium text-paper">{t("toCatalog")}</Link>
       </section>
     );
   }
 
   return (
     <section className="mx-auto max-w-5xl px-4 pb-16 pt-8">
-      <h1 className="text-3xl font-semibold tracking-tight">{t("title")}</h1>
+      <h1 className="text-[clamp(2.25rem,5vw,4rem)] font-extrabold leading-none tracking-[-0.045em]">{t("title")}</h1>
       <div className="mt-6 grid gap-8 lg:grid-cols-[1fr_20rem]">
         <ul className="divide-y divide-grout rounded-xl border border-grout bg-panel">
           {cart.lines.map((l) => {
@@ -80,7 +80,7 @@ export default async function CartPage({ params }: { params: Promise<{ locale: "
           {blocked ? (
             <p role="alert" className="text-sm text-danger">{t("fixFirst")}</p>
           ) : (
-            <Link href="/checkout" className="block rounded-lg bg-ink px-5 py-3 text-center font-medium text-paper active:scale-[0.98]">{t("checkout")}</Link>
+            <Link href="/checkout" className="block rounded-full bg-ink px-5 py-3 text-center font-medium text-paper active:scale-[0.98]">{t("checkout")}</Link>
           )}
           <form action={clearCart}>
             <button className="text-sm text-ink-soft underline underline-offset-4 hover:text-danger">{t("clear")}</button>

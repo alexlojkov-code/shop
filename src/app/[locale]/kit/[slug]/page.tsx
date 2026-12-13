@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   await dbReady();
   const data = await getKit(slug);
   if (!data) return {};
-  return { title: `${tr(data.kit.name, locale)} — shop`, alternates: { languages: { ru: `/ru/kit/${slug}`, uz: `/uz/kit/${slug}` } } };
+  return { title: `${tr(data.kit.name, locale)} — Velanto`, alternates: { languages: { ru: `/ru/kit/${slug}`, uz: `/uz/kit/${slug}` } } };
 }
 
 export default async function KitPage({ params }: Props) {
@@ -34,7 +34,7 @@ export default async function KitPage({ params }: Props) {
   const old = kit.oldPriceUzs ?? regular;
 
   return (
-    <div className="mx-auto max-w-6xl px-4 pb-16 pt-6">
+    <div className="mx-auto max-w-[90rem] px-4 sm:px-6 lg:px-10 pb-16 pt-6">
       <nav aria-label="breadcrumbs" className="text-sm text-ink-soft">
         <Link href="/" className="hover:text-ink">{t("home")}</Link> / <span>{free ? t("promo") : t("kit")}</span>
       </nav>
@@ -44,7 +44,7 @@ export default async function KitPage({ params }: Props) {
         </figure>
         <div>
           <p className="text-sm text-ink-soft">{free ? t("promo") : t("kit")}</p>
-          <h1 className="mt-1 text-2xl font-semibold leading-tight tracking-tight text-balance sm:text-3xl">{name}</h1>
+          <h1 className="mt-1 text-3xl font-extrabold leading-[1.02] tracking-[-0.035em] text-balance sm:text-5xl">{name}</h1>
           <p className="mt-5 flex flex-wrap items-baseline gap-x-3 tabular-nums">
             <span className="text-3xl font-semibold">{free ? t("free") : formatUzs(kit.priceUzs, locale)}</span>
             {old > kit.priceUzs && <s className="text-ink-soft">{formatUzs(old, locale)}</s>}

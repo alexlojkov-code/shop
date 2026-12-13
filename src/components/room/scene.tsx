@@ -47,7 +47,7 @@ function SurfaceMaterial({ product, kind, active }: { product?: VisProduct; kind
       color={map ? "#ffffff" : DEFAULTS[kind]}
       roughness={rough}
       metalness={0}
-      emissive={active ? "#f2c230" : "#000000"}
+      emissive={active ? "#fc6717" : "#000000"}
       emissiveIntensity={active ? 0.08 : 0}
       side={THREE.FrontSide}
     />

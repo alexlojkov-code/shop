@@ -5,7 +5,7 @@ import { authClient } from "@/lib/auth-client";
 import { Link } from "@/i18n/navigation";
 
 const field = "mt-1 block w-full rounded-lg border border-grout bg-panel px-3 py-3 text-base outline-none focus-visible:border-ink";
-const btn = "w-full rounded-lg bg-ink px-4 py-3 font-medium text-paper transition-transform duration-150 ease-out active:scale-[0.98] disabled:opacity-60";
+const btn = "w-full rounded-full bg-ink px-4 py-3 font-medium text-paper transition-transform duration-150 ease-out active:scale-[0.98] disabled:opacity-60";
 
 export function ForgotForm() {
   const t = useTranslations("forgot");
