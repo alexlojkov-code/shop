@@ -3,7 +3,7 @@ import { useActionState, useId, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { addToCart, type CartActionState } from "@/app/actions/cart";
-import { calcQty } from "@/lib/calc";
+import { calcQty, supportsCalc } from "@/lib/calc";
 import { formatUzs } from "@/lib/money";
 import type { Unit } from "@/lib/pricing";
 
@@ -34,7 +34,7 @@ export function BuyBox(p: Props) {
 
   return (
     <div className="space-y-6">
-      <section aria-labelledby={`${id}-calc`} className="rounded-xl border border-grout bg-panel p-4">
+      {supportsCalc(p.category) && <section aria-labelledby={`${id}-calc`} className="rounded-xl border border-grout bg-panel p-4">
         <h2 id={`${id}-calc`} className="font-semibold">{t("calcTitle")}</h2>
         <div className="mt-3 grid grid-cols-2 gap-3">
           <label className="col-span-2 text-sm sm:col-span-1">{t("area")}
@@ -66,7 +66,7 @@ export function BuyBox(p: Props) {
             <p className="text-ink-soft">{t("calcHint")}</p>
           )}
         </div>
-      </section>
+      </section>}
 
       <form action={action} className="space-y-3">
         <input type="hidden" name="productId" value={p.productId} />

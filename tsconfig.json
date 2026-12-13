@@ -38,7 +38,6 @@
   ],
   "exclude": [
     "node_modules",
-    ".next/**/* 2.ts",
-    ".next/**/* 2.d.ts"
+    ".next/**/* [0-9]*.ts"
   ]
 }

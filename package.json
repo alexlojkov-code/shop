@@ -14,7 +14,8 @@
     "db:reset": "tsx scripts/db.ts reset",
     "admin:create": "tsx scripts/db.ts admin:create",
     "role:set": "tsx scripts/db.ts role:set",
-    "i18n:check": "tsx scripts/i18n-check.ts"
+    "i18n:check": "tsx scripts/i18n-check.ts",
+    "db:import-velanto": "tsx scripts/db.ts import-velanto"
   },
   "dependencies": {
     "@electric-sql/pglite": "0.6.3",

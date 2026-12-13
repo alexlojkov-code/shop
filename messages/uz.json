@@ -160,7 +160,12 @@
     "similar": "Oʻxshash tovarlar",
     "demo": "Demo tovar: narx va qoldiqlar shartli.",
     "errorQty": "Miqdorni 1 dan 9999 gacha kiriting.",
-    "errorGone": "Bu tovar endi sotilmaydi."
+    "errorGone": "Bu tovar endi sotilmaydi.",
+    "packing": "Qadoq: {size} {unit}",
+    "about": "Tavsif",
+    "usage": "Qoʻllanilishi",
+    "specs": "Xususiyatlari",
+    "photo": "{n}-rasm"
   },
   "cart": {
     "title": "Savat",

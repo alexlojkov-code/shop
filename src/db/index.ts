@@ -7,6 +7,7 @@ import { drizzle as drizzleNeon } from "drizzle-orm/neon-serverless";
 import { Pool } from "@neondatabase/serverless";
 import * as schema from "./schema";
 import { seed } from "./seed";
+import { ensureVelanto } from "./velanto";
 
 /**
  * База данных:
@@ -35,6 +36,7 @@ function create(): State {
   const ready = (async () => {
     await migratePglite(db, { migrationsFolder: path.join(process.cwd(), "drizzle") });
     await seed(db, { onlyIfEmpty: true });
+    await ensureVelanto(db);
   })();
   return { db, ready, kind: onVercel ? "pglite-demo" : "pglite" };
 }

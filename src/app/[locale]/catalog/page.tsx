@@ -44,6 +44,10 @@ export default async function Catalog({ params, searchParams }: Props) {
     getTranslations("catalog"), listCategories(), listBrands(q.cat), listProducts(q),
   ]);
   const current = cats.find((c) => c.slug === q.cat);
+  // Раздел, в котором мы сейчас: сама категория или родитель подкатегории.
+  const section = current?.parentId ? cats.find((c) => c.id === current.parentId) : current;
+  const sub = section ? cats.filter((c) => c.parentId === section.id && c.count > 0) : [];
+  const pill = "block whitespace-nowrap rounded-full border border-grout px-4 py-2 text-sm aria-[current=page]:border-ink aria-[current=page]:bg-ink aria-[current=page]:text-paper";
   const hasFilters = q.brands.length > 0 || q.min != null || q.max != null || q.inStock || !!q.q;
   const field = "mt-1 block w-full rounded-lg border border-grout bg-paper px-3 py-2.5 text-base outline-none focus-visible:border-ink";
 
@@ -103,16 +107,30 @@ export default async function Catalog({ params, searchParams }: Props) {
               {t("all")}
             </Link>
           </li>
-          {cats.filter((c) => c.count > 0).map((c) => (
+          {cats.filter((c) => c.count > 0 && !c.parentId).map((c) => (
             <li key={c.slug}>
-              <Link href={href(q, { cat: c.slug, brands: [] })} aria-current={q.cat === c.slug ? "page" : undefined}
-                className="block whitespace-nowrap rounded-full border border-grout px-4 py-2 text-sm aria-[current=page]:border-ink aria-[current=page]:bg-ink aria-[current=page]:text-paper">
+              <Link href={href(q, { cat: c.slug, brands: [] })} aria-current={q.cat === c.slug || section?.slug === c.slug ? "page" : undefined}
+                className={pill}>
                 {tr(c.name, locale)}
               </Link>
             </li>
           ))}
         </ul>
       </nav>
+      {sub.length > 0 && section && (
+        <nav aria-label={tr(section.name, locale)} className="-mx-4 mt-2 overflow-x-auto px-4 [scrollbar-width:none]">
+          <ul className="flex w-max gap-2 pb-1">
+            {sub.map((c) => (
+              <li key={c.slug}>
+                <Link href={href(q, { cat: c.slug, brands: [] })} aria-current={q.cat === c.slug ? "page" : undefined}
+                  className="block whitespace-nowrap rounded-full px-3 py-1.5 text-sm text-ink-soft hover:text-ink aria-[current=page]:bg-panel aria-[current=page]:font-medium aria-[current=page]:text-ink">
+                  {tr(c.name, locale)} <span className="tabular-nums opacity-70">{c.count}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )}
 
       <div className="mt-8 grid gap-8 lg:grid-cols-[15rem_1fr]">
         <aside>

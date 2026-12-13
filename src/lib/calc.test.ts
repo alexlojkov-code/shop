@@ -43,4 +43,10 @@ describe("калькулятор", () => {
   it("плохая площадь → null", () => {
     for (const a of [0, -5, NaN, 1e9]) expect(calcQty(tile, { areaM2: a })).toBeNull();
   });
+  it("гипсокартон: листы по 3 м² с запасом 10%", () => {
+    expect(calcQty({ priceUzs: 1, unit: "sheet", packSize: "3", category: "gipsokarton" }, { areaM2: 20 })?.qty).toBe(8);
+  });
+  it("крепёж и профили без калькулятора по площади", () => {
+    expect(calcQty({ priceUzs: 1, unit: "pack", packSize: "1000", category: "shurupy-i-samorezy" }, { areaM2: 20 })).toBeNull();
+  });
 });

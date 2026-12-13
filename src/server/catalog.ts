@@ -37,12 +37,21 @@ export function parseCatalogQuery(sp: Record<string, string | string[] | undefin
   };
 }
 
+/** Раздел включает свои подкатегории. */
+const inCategory = (slug: string) => or(
+  eq(s.categories.slug, slug),
+  sql`${s.categories.parentId} = (select c2.id from categories c2 where c2.slug = ${slug})`,
+)!;
+
+/** Первое фото товара (или null — тогда карточка рисует образец). */
+const firstImage = sql<string | null>`(select pi.url from product_images pi where pi.product_id = ${s.products.id} order by pi.sort limit 1)`;
+
 const likeEscape = (v: string) => v.replace(/[\\%_]/g, (m) => `\\${m}`);
 
 /** Публичная выборка товаров: только активные. */
 export async function listProducts(query: CatalogQuery) {
   const where: SQL[] = [eq(s.products.status, "active")];
-  if (query.cat) where.push(eq(s.categories.slug, query.cat));
+  if (query.cat) where.push(inCategory(query.cat));
   if (query.brands.length) where.push(inArray(s.products.brandId, query.brands));
   if (query.min != null) where.push(gte(s.products.priceUzs, query.min));
   if (query.max != null) where.push(lte(s.products.priceUzs, query.max));
@@ -69,6 +78,7 @@ export async function listProducts(query: CatalogQuery) {
     unit: s.products.unit, packSize: s.products.packSize, stock: s.products.stock,
     brand: s.brands.name, cat: s.categories.slug, color: s.productVisual.colorHex,
     tileW: s.productVisual.tileWmm, tileH: s.productVisual.tileHmm, joint: s.productVisual.jointMm,
+    image: firstImage,
   })
     .from(s.products)
     .innerJoin(s.categories, eq(s.categories.id, s.products.categoryId))
@@ -86,21 +96,35 @@ export async function listProducts(query: CatalogQuery) {
   return { items, total, pages: Math.max(1, Math.ceil(total / PAGE_SIZE)) };
 }
 
+/** Все категории; у раздела count включает товары подкатегорий. */
 export async function listCategories() {
-  return db.select({
-    id: s.categories.id, slug: s.categories.slug, name: s.categories.name,
+  const rows = await db.select({
+    id: s.categories.id, slug: s.categories.slug, name: s.categories.name, parentId: s.categories.parentId,
     count: sql<number>`count(${s.products.id}) filter (where ${s.products.status} = 'active')::int`,
   })
     .from(s.categories)
     .leftJoin(s.products, eq(s.products.categoryId, s.categories.id))
     .groupBy(s.categories.id)
     .orderBy(asc(s.categories.sort));
+  return rows.map((c) => ({
+    ...c, count: c.count + rows.filter((x) => x.parentId === c.id).reduce((a, x) => a + x.count, 0),
+  }));
+}
+
+export async function categoryById(id: number) {
+  const [row] = await db.select({ slug: s.categories.slug, name: s.categories.name }).from(s.categories).where(eq(s.categories.id, id));
+  return row ?? null;
+}
+
+export async function productImages(productId: number) {
+  return db.select({ url: s.productImages.url }).from(s.productImages)
+    .where(eq(s.productImages.productId, productId)).orderBy(asc(s.productImages.sort));
 }
 
 /** Бренды, у которых есть активные товары (в выбранной категории, если задана). */
 export async function listBrands(catSlug?: string) {
   const where: SQL[] = [eq(s.products.status, "active")];
-  if (catSlug) where.push(eq(s.categories.slug, catSlug));
+  if (catSlug) where.push(inCategory(catSlug));
   return db.selectDistinct({ id: s.brands.id, name: s.brands.name })
     .from(s.brands)
     .innerJoin(s.products, eq(s.products.brandId, s.brands.id))
@@ -113,7 +137,7 @@ export async function getProduct(slug: string) {
   if (!/^[a-z0-9-]{1,80}$/.test(slug)) return null;
   const [row] = await db.select({
     p: s.products, brand: s.brands.name, brandCountry: s.brands.country,
-    cat: { slug: s.categories.slug, name: s.categories.name }, visual: s.productVisual,
+    cat: { slug: s.categories.slug, name: s.categories.name, parentId: s.categories.parentId }, visual: s.productVisual,
   })
     .from(s.products)
     .innerJoin(s.categories, eq(s.categories.id, s.products.categoryId))
@@ -129,6 +153,7 @@ export async function similarProducts(productId: number, categoryId: number) {
     unit: s.products.unit, packSize: s.products.packSize, stock: s.products.stock,
     brand: s.brands.name, cat: s.categories.slug, color: s.productVisual.colorHex,
     tileW: s.productVisual.tileWmm, tileH: s.productVisual.tileHmm, joint: s.productVisual.jointMm,
+    image: firstImage,
   })
     .from(s.products)
     .innerJoin(s.categories, eq(s.categories.id, s.products.categoryId))

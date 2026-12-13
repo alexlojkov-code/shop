@@ -7,7 +7,12 @@ import { packSizeOf, sellUnit, type PricedProduct } from "./pricing";
 export const WASTE: Record<string, number> = {
   porcelain: 0.1, tile: 0.1, laminate: 0.07, "facade-panels": 0.08, "facing-brick": 0.05,
   "metal-roof": 0.12, "soft-roof": 0.1, "profiled-sheet": 0.1, wallpaper: 0, paint: 0, plaster: 0,
+  // Листовые материалы Velanto: packSize — м² в листе.
+  gipsokarton: 0.1, akvapaneli: 0.1, "specialnye-plity": 0.1,
 };
+
+/** Калькулятор по площади имеет смысл только для отделки и листов; для крепежа и профилей — нет. */
+export const supportsCalc = (category: string) => category in WASTE;
 
 const ROLL = { width: 1.06, length: 10 }; // стандартный рулон обоев, м
 const PAINT_L_PER_M2 = 1 / 8;             // ≈ 8 м² с литра за слой
@@ -21,7 +26,8 @@ export type CalcResult = { qty: number; covers: number; coversUnit: CoverUnit; w
 export function calcQty(p: PricedProduct & { category: string; name?: string }, input: CalcInput): CalcResult {
   const area = input.areaM2;
   if (!Number.isFinite(area) || area <= 0 || area > 100000) return null;
-  const waste = WASTE[p.category] ?? 0.1;
+  if (!supportsCalc(p.category)) return null;
+  const waste = WASTE[p.category];
   const need = area * (1 + waste);
   const pack = packSizeOf(p);
   const unit = sellUnit(p);
@@ -45,7 +51,7 @@ export function calcQty(p: PricedProduct & { category: string; name?: string }, 
   if (p.category === "facing-brick") {
     return { qty: Math.ceil(area * BRICKS_PER_M2 * (1 + waste)), covers: area, coversUnit: "m2", wastePct: waste * 100 };
   }
-  if (unit === "pack" && pack) {
+  if ((unit === "pack" || unit === "sheet") && pack) {
     const packs = Math.ceil(need / pack);
     return { qty: packs, covers: Math.round(packs * pack * 100) / 100, coversUnit: "m2", wastePct: waste * 100 };
   }

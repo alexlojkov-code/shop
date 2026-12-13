@@ -89,6 +89,12 @@ export const products = pgTable("products", {
   priceUzs: integer("price_uzs").notNull(),
   unit: unitEnum("unit").notNull(),
   packSize: numeric("pack_size", { precision: 10, scale: 3 }), // напр. 1.44 м² в упаковке
+  /** В чём измерена фасовка packSize: 1000 шт в коробке, 25 кг в мешке, 3 м² в листе. Пусто — старые правила. */
+  packUnit: unitEnum("pack_unit"),
+  /** Применение — отдельный текст под описанием. */
+  usage: jsonb("usage").$type<I18n>().notNull().default({ ru: "", uz: "" }),
+  /** Характеристики: пары «название — значение» на двух языках. */
+  specs: jsonb("specs").$type<{ ru: [string, string][]; uz: [string, string][] }>().notNull().default({ ru: [], uz: [] }),
   stock: integer("stock").notNull().default(0),
   ikpuCode: text("ikpu_code"),
   packageCode: text("package_code"),
