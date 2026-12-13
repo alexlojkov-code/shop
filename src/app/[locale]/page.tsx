@@ -49,7 +49,7 @@ export default async function Home({ params }: { params: Promise<{ locale: "ru" 
       {/* 1. Первый экран: типографика, поиск, линейка */}
       <section className={`${shell} flex min-h-[calc(100svh-4.5rem)] flex-col pb-6`}>
         <h1 className="hero-title mt-[4vh] text-[clamp(3.6rem,15vw,13.5rem)] font-extrabold leading-[0.86] tracking-[-0.055em] md:mt-[6vh]">
-          <span className="hero-line"><span>{t("heroL1")}</span></span>
+          <span className="hero-line"><span>{t("heroL1")}</span></span>{" "}
           <span className="hero-line"><span>{t("heroL2")}<span className="hero-dot text-tape">.</span></span></span>
         </h1>
 
@@ -93,7 +93,7 @@ export default async function Home({ params }: { params: Promise<{ locale: "ru" 
             <div data-video-copy className="absolute inset-x-0 bottom-0 mx-auto max-w-[90rem] px-4 pb-10 text-white sm:px-6 md:px-[8vw] md:pb-[10vh]">
               <h2 className="max-w-[14ch] text-[clamp(2.5rem,7vw,6.5rem)] font-extrabold leading-[0.92] tracking-[-0.045em] text-balance">{t("videoTitle")}</h2>
               <p className="mt-5 max-w-[48ch] text-lg text-white/85">{t("videoText")}</p>
-              <Link href="/room" className="mt-7 inline-block rounded-full bg-white px-6 py-3.5 font-bold text-[#111] transition-transform duration-150 ease-out active:scale-[0.97]">
+              <Link href="/room" className="mt-7 inline-block rounded-full bg-white px-6 py-3.5 font-bold text-[#111] focus-visible:outline-white transition-transform duration-150 ease-out active:scale-[0.97]">
                 {t("start")}
               </Link>
             </div>
@@ -111,13 +111,12 @@ export default async function Home({ params }: { params: Promise<{ locale: "ru" 
             </div>
           </div>
           <ul data-track className="mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-4 [scrollbar-width:none] sm:px-6 lg:snap-none lg:overflow-visible lg:px-10">
-            {tasks.map((c, i) => (
+            {tasks.map((c) => (
               <li key={c.slug} className="w-[78vw] shrink-0 snap-start sm:w-[22rem]">
                 <Link href={{ pathname: "/catalog", query: { col: c.slug } }}
                   className="group flex h-full flex-col overflow-hidden rounded-2xl bg-panel transition-shadow duration-200 hover:shadow-[0_0_0_2px_var(--ink)]">
                   <span className="relative block aspect-[4/3] bg-white">
                     {c.image && <Image src={c.image} alt="" fill sizes="(min-width: 640px) 22rem, 78vw" className="object-contain p-6 transition-transform duration-300 ease-out group-hover:scale-[1.04]" />}
-                    <span className="absolute left-4 top-3 text-sm font-semibold tabular-nums text-ink-soft">{String(i + 1).padStart(2, "0")} / {String(tasks.length).padStart(2, "0")}</span>
                   </span>
                   <span className="flex flex-1 items-end justify-between gap-3 p-5">
                     <span className="text-2xl font-bold leading-tight tracking-tight [overflow-wrap:anywhere]">{tr(c.name, locale)}</span>

@@ -5,7 +5,7 @@ import { Logo } from "./logo";
 export async function Footer() {
   const [t, n] = await Promise.all([getTranslations("footer"), getTranslations("nav")]);
   return (
-    <footer className="mt-16 border-t border-grout bg-[#111] text-[#f2f2ee]">
+    <footer className="mt-16 border-t border-grout bg-[#111] text-[#f2f2ee] [&_:focus-visible]:outline-[#f2f2ee]">
       <div className="mx-auto max-w-[90rem] px-4 pb-8 pt-14 sm:px-6 lg:px-10">
         <div className="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr]">
           <div>

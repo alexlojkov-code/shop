@@ -27,18 +27,28 @@ export function HomeMotion() {
         const wrap = document.querySelector<HTMLElement>("[data-collections]");
         if (!track || !wrap) return;
         const dist = () => Math.max(0, track.scrollWidth - track.clientWidth);
-        gsap.to(track, {
+        const tween = gsap.to(track, {
           x: () => -dist(), ease: "none",
           scrollTrigger: { trigger: wrap, pin: true, start: "top top", end: () => `+=${dist()}`, scrub: 0.6, invalidateOnRefresh: true },
         });
+        // Tab по карточкам: лента сдвинута трансформом, поэтому сами прокручиваем страницу к нужной карточке.
+        const onFocus = (e: FocusEvent) => {
+          const li = (e.target as HTMLElement).closest("li");
+          const st = tween.scrollTrigger;
+          if (!li || !st) return;
+          const k = Math.min(1, Math.max(0, (li.offsetLeft - 40) / Math.max(1, dist())));
+          window.scrollTo({ top: st.start + (st.end - st.start) * k, behavior: "instant" as ScrollBehavior });
+        };
+        track.addEventListener("focusin", onFocus);
+        return () => track.removeEventListener("focusin", onFocus);
       });
 
       mm.add("all", () => {
         gsap.utils.toArray<HTMLElement>("[data-reveal]").forEach((el) => {
-          gsap.from(el, { y: 40, autoAlpha: 0, duration: 0.7, ease: "power3.out", scrollTrigger: { trigger: el, start: "top 88%", once: true } });
+          gsap.from(el, { y: 40, opacity: 0, duration: 0.7, ease: "power3.out", scrollTrigger: { trigger: el, start: "top 88%", once: true } });
         });
         gsap.from("[data-video-copy] > *", {
-          y: 32, autoAlpha: 0, duration: 0.7, ease: "power3.out", stagger: 0.08,
+          y: 32, opacity: 0, duration: 0.7, ease: "power3.out", stagger: 0.08,
           scrollTrigger: { trigger: "[data-video-copy]", start: "top 80%", once: true },
         });
       });
