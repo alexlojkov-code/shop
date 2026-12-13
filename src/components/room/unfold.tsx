@@ -31,9 +31,11 @@ export function Unfold({ products, wallLabel, meters, label }: {
   let x = 0;
   const walls = [0, 1, 2, 3].map((i) => { const len = wallLength(room, i) * 1000; const out = { i, x, len }; x += len + gap; return out; });
   const total = x - gap;
+  // Подписи растут вместе с развёрткой, чтобы оставаться читаемыми на длинных комнатах.
+  const fs = Math.max(190, total * 0.024);
 
   return (
-    <svg viewBox={`-100 -450 ${total + 200} ${H + 650}`} className="h-full w-full" role="img" aria-label={label}>
+    <svg viewBox={`-100 ${-fs * 2.4} ${total + 200} ${H + fs * 4}`} className="h-full w-full" role="img" aria-label={label}>
       <defs>
         {Object.entries(urls).map(([id, u]) => (
           <pattern key={id} id={`pat-${id}`} patternUnits="userSpaceOnUse" width={u.w} height={u.h}>
@@ -51,8 +53,8 @@ export function Unfold({ products, wallLabel, meters, label }: {
               <rect key={o.id} x={o.offset * 1000} y={H - (o.sill + o.height) * 1000} width={o.width * 1000} height={o.height * 1000}
                 fill={o.kind === "window" ? "#cfe2ec" : "#8b6c50"} stroke="#2a302e" strokeWidth={10} />
             ))}
-            <text x={len / 2} y={-170} textAnchor="middle" fontSize={190} fontWeight={600} fill="currentColor">{wallLabel(i + 1)}</text>
-            <text x={len / 2} y={H + 230} textAnchor="middle" fontSize={150} fill="currentColor" opacity={0.7}>{meters((len / 1000).toFixed(2).replace(".", ","))}</text>
+            <text x={len / 2} y={-fs * 0.9} textAnchor="middle" fontSize={fs} fontWeight={600} fill="#1e2422">{wallLabel(i + 1)}</text>
+            <text x={len / 2} y={H + fs * 1.3} textAnchor="middle" fontSize={fs * 0.8} fill="#4d5552">{meters((len / 1000).toFixed(2).replace(".", ","))}</text>
           </g>
         );
       })}

@@ -157,13 +157,21 @@ function TopCamera({ room }: { room: Room }) {
   return <OrthographicCamera makeDefault position={[0, 30, 0]} zoom={zoom} near={0.1} far={100} onUpdate={(c) => c.lookAt(0, 0, 0)} />;
 }
 
+/** На узком (портретном) экране камера отходит дальше, чтобы комната помещалась по ширине. */
+function PerspCamera({ room }: { room: Room }) {
+  const size = useThree((s) => s.size);
+  const aspect = size.width / Math.max(1, size.height);
+  const k = Math.max(1, 1.25 / aspect);
+  const dist = Math.max(room.w, room.l) * k;
+  return <PerspectiveCamera makeDefault fov={45} position={[dist * 0.95, room.h + dist * 0.95, dist * 1.35]} />;
+}
+
 export function RoomScene({ products, mode }: { products: Map<number, VisProduct>; mode: "3d" | "top" }) {
   const room = useRoom((s) => s.room);
   const target = useRoom((s) => s.target);
   const setTarget = useRoom((s) => s.setTarget);
   const active = new Set<Surface>(targetSurfaces(target));
   const prod = (s: Surface) => { const id = materialOf(room, s); return id ? products.get(id) : undefined; };
-  const dist = Math.max(room.w, room.l);
 
   return (
     <Canvas frameloop="demand" dpr={[1, 2]} gl={{ antialias: true }} className="touch-none">
@@ -174,7 +182,7 @@ export function RoomScene({ products, mode }: { products: Map<number, VisProduct
 
       {mode === "3d" ? (
         <>
-          <PerspectiveCamera key="p" makeDefault fov={45} position={[dist * 0.95, room.h + dist * 0.95, dist * 1.35]} />
+          <PerspCamera room={room} />
           <OrbitControls key="po" target={[0, room.h * 0.35, 0]} maxPolarAngle={Math.PI / 2.05} minDistance={1.2} maxDistance={30} enableDamping={false} />
         </>
       ) : (

@@ -70,12 +70,12 @@ export function Studio({ initial, products: list, templates, token, shared, auth
       <div className="min-w-0">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h1 className="text-2xl font-semibold tracking-tight">{t("title")}</h1>
-          <div role="radiogroup" aria-label={t("modes")} className="flex rounded-lg border border-grout bg-panel p-0.5">
+          <div role="group" aria-label={t("modes")} className="flex rounded-lg border border-grout bg-panel p-0.5">
             {modes.map((m) => {
               const disabled = m.id !== "2d" && webgl === false;
               return (
-                <button key={m.id} role="radio" aria-checked={mode === m.id} disabled={disabled} onClick={() => setMode(m.id)}
-                  className="rounded-md px-3 py-1.5 text-sm aria-checked:bg-ink aria-checked:text-paper disabled:opacity-40">
+                <button key={m.id} aria-pressed={mode === m.id} disabled={disabled} onClick={() => setMode(m.id)}
+                  className="rounded-md px-3 py-1.5 text-sm aria-pressed:bg-ink aria-pressed:text-paper disabled:opacity-40">
                   {m.label}
                 </button>
               );
@@ -83,7 +83,7 @@ export function Studio({ initial, products: list, templates, token, shared, auth
           </div>
         </div>
         {shared && <p className="mt-3 rounded-lg border-l-4 border-tape bg-panel p-3 text-sm">{t("shared")}</p>}
-        <div className="relative mt-3 h-[min(62vh,40rem)] min-h-72 overflow-hidden rounded-xl border border-grout bg-[#dfe3e1] text-ink">
+        <div className="relative mt-3 h-[48svh] min-h-64 lg:h-[min(62vh,40rem)] lg:min-h-72 overflow-hidden rounded-xl border border-grout bg-[#dfe3e1] text-ink" role="region" aria-label={t("title")}>
           {mode === "2d" ? (
             <div className="h-full p-3">
               <Unfold products={products} wallLabel={(n) => t("wall", { n })} meters={(v) => t("meters", { v })} label={t("unfoldLabel")} />
@@ -99,9 +99,16 @@ export function Studio({ initial, products: list, templates, token, shared, auth
       </div>
 
       <aside className="min-w-0 rounded-xl border border-grout bg-panel">
-        <div role="tablist" aria-label={t("title")} className="grid grid-cols-3 border-b border-grout">
+        <div role="tablist" aria-label={t("title")} className="grid grid-cols-3 border-b border-grout"
+          onKeyDown={(e) => {
+            if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+            const i = tabs.findIndex((x) => x.id === tab);
+            const next = tabs[(i + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length].id;
+            setTab(next);
+            document.getElementById(`tab-${next}`)?.focus();
+          }}>
           {tabs.map((x) => (
-            <button key={x.id} role="tab" id={`tab-${x.id}`} aria-selected={tab === x.id} aria-controls={`panel-${x.id}`} onClick={() => setTab(x.id)}
+            <button key={x.id} role="tab" id={`tab-${x.id}`} aria-selected={tab === x.id} tabIndex={tab === x.id ? 0 : -1} aria-controls={`panel-${x.id}`} onClick={() => setTab(x.id)}
               className="border-b-2 border-transparent px-2 py-3 text-sm aria-selected:border-tape aria-selected:font-semibold">
               {x.label}
             </button>
@@ -181,7 +188,7 @@ function MaterialsPanel({ products, byId }: { products: VisProduct[]; byId: Map<
             return (
               <li key={p.id}>
                 <button aria-pressed={on} onClick={() => apply(p.id)}
-                  className="w-full rounded-lg border border-grout bg-paper p-1.5 text-left transition-transform duration-150 ease-out active:scale-[0.97] aria-pressed:outline-3 aria-pressed:outline-tape aria-pressed:outline-solid">
+                  className="w-full rounded-lg border border-grout bg-paper p-1.5 text-left transition-transform duration-150 ease-out active:scale-[0.97] motion-reduce:transition-none motion-reduce:active:scale-100 aria-pressed:outline-3 aria-pressed:outline-tape aria-pressed:outline-solid">
                   <span aria-hidden className="block aspect-[4/3] rounded-md border border-black/10" style={swatchStyle({ color: p.color, tileW: p.tileW, tileH: p.tileH })} />
                   <span className="mt-1.5 line-clamp-2 block text-xs leading-snug [overflow-wrap:anywhere]">{p.name}</span>
                   <span className="mt-0.5 block text-xs text-ink-soft tabular-nums">{formatUzs(p.priceUzs, locale)} / {tu(p.unit)}</span>
@@ -241,10 +248,10 @@ function SizePanel({ templates }: { templates: Template[] }) {
         <select value={room.template ?? ""} onChange={(e) => { const x = templates.find((y) => y.slug === e.target.value); if (x) applyTemplate(x); }}
           className="mt-1 block w-full rounded-lg border border-grout bg-paper px-3 py-2.5 text-base">
           {!room.template && <option value="">{t("custom")}</option>}
-          {templates.map((x) => <option key={x.slug} value={x.slug}>{x.name} — {fmt(x.w)}×{fmt(x.l)} м</option>)}
+          {templates.map((x) => <option key={x.slug} value={x.slug}>{x.name} — {t("meters", { v: `${fmt(x.w)}×${fmt(x.l)}` })}</option>)}
         </select>
       </label>
-      <div className="grid grid-cols-3 gap-2">
+      <div className="grid grid-cols-3 items-end gap-2">
         <NumField label={t("width")} value={room.w} min={LIMITS.w[0]} max={LIMITS.w[1]} onCommit={(w) => resize({ w })} />
         <NumField label={t("length")} value={room.l} min={LIMITS.l[0]} max={LIMITS.l[1]} onCommit={(l) => resize({ l })} />
         <NumField label={t("height")} value={room.h} min={LIMITS.h[0]} max={LIMITS.h[1]} onCommit={(h) => resize({ h })} />
@@ -263,7 +270,7 @@ function SizePanel({ templates }: { templates: Template[] }) {
                   <span className="text-sm font-medium">{o.kind === "window" ? t("window") : t("door")}</span>
                   <button onClick={() => removeOpening(o.id)} aria-label={t("removeAria", { name })} className="text-sm text-ink-soft underline underline-offset-4 hover:text-danger">{t("remove")}</button>
                 </div>
-                <div className="mt-2 grid grid-cols-2 gap-2">
+                <div className="mt-2 grid grid-cols-2 items-end gap-2">
                   <label className="block text-sm">{t("onWall")}
                     <select value={o.wall} onChange={(e) => updateOpening(o.id, { wall: Number(e.target.value) })}
                       className="mt-1 block w-full rounded-lg border border-grout bg-panel px-2 py-2 text-base">
@@ -346,7 +353,7 @@ function EstimatePanel({ products, token, authed }: { products: Map<number, VisP
           <button disabled={pending} onClick={() => start(async () => {
             const r = await addManyToCart(lines.map((l) => ({ productId: l.p.id, qty: l.qty })));
             setCartMsg({ ok: r.ok, n: r.added });
-          })} className="w-full rounded-lg bg-ink px-4 py-3 font-medium text-paper transition-transform duration-150 ease-out active:scale-[0.98] disabled:opacity-60">
+          })} className="w-full rounded-lg bg-ink px-4 py-3 font-medium text-paper transition-transform duration-150 ease-out active:scale-[0.98] motion-reduce:transition-none motion-reduce:active:scale-100 disabled:opacity-60">
             {t("allToCart")}
           </button>
           <div aria-live="polite" className="text-sm">
