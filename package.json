@@ -15,7 +15,11 @@
     "admin:create": "tsx scripts/db.ts admin:create",
     "role:set": "tsx scripts/db.ts role:set",
     "i18n:check": "tsx scripts/i18n-check.ts",
-    "db:import-velanto": "tsx scripts/db.ts import-velanto"
+    "db:import-velanto": "tsx scripts/db.ts import-velanto",
+    "db:migrate:prod": "node --env-file=.env.neon --import tsx scripts/db.ts migrate",
+    "db:seed:prod": "node --env-file=.env.neon --import tsx scripts/db.ts seed",
+    "db:import-velanto:prod": "node --env-file=.env.neon --import tsx scripts/db.ts import-velanto",
+    "admin:create:prod": "node --env-file=.env.neon --import tsx scripts/db.ts admin:create"
   },
   "dependencies": {
     "@electric-sql/pglite": "0.6.3",
