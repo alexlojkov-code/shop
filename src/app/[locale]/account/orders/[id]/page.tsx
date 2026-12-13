@@ -37,7 +37,7 @@ export default async function OrderPage({ params, searchParams }: {
         <dt className="text-ink-soft">{t("phone")}</dt><dd className="tabular-nums">{formatUzPhone(order.phone)}</dd>
         <dt className="text-ink-soft">{t("address")}</dt><dd className="whitespace-pre-line [overflow-wrap:anywhere]">{order.deliveryAddress}</dd>
         {order.comment && (<><dt className="text-ink-soft">{t("comment")}</dt><dd className="whitespace-pre-line [overflow-wrap:anywhere]">{order.comment}</dd></>)}
-        <dt className="text-ink-soft">{t("payment")}</dt><dd>{t("on_delivery")}</dd>
+        <dt className="text-ink-soft">{t("payment")}</dt><dd>{order.paymentMethod === "promo" ? t("promo") : t("on_delivery")}</dd>
       </dl>
 
       <h2 className="mt-10 text-lg font-semibold">{t("items")}</h2>

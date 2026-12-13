@@ -7,6 +7,7 @@ import { formatUzs, tr } from "@/lib/money";
 import { packSizeOf, sellPrice, sellUnit } from "@/lib/pricing";
 import { categoryById, getProduct, productImages, similarProducts } from "@/server/catalog";
 import { Gallery } from "@/components/gallery";
+import { kitsWithProduct } from "@/server/kits";
 import { BuyBox } from "@/components/buy-box";
 import { ProductCard } from "@/components/product-card";
 import { Swatch } from "@/components/swatch";
@@ -37,6 +38,7 @@ export default async function ProductPage({ params }: Props) {
     getTranslations("product"), getTranslations("unit"), getTranslations("unitQty"), getTranslations("catalog"), getTranslations("room"),
     similarProducts(p.id, p.categoryId), productImages(p.id), cat.parentId ? categoryById(cat.parentId) : null,
   ]);
+  const [kits, tk] = await Promise.all([kitsWithProduct(p.id), getTranslations("kit")]);
   const usage = tr(p.usage, locale);
   const specs = p.specs[locale] ?? [];
   const dec = (v: number) => String(v).replace(".", locale === "ru" ? "," : ".");
@@ -90,6 +92,13 @@ export default async function ProductPage({ params }: Props) {
           <p className={`mt-3 text-sm ${p.stock > 0 ? "" : "text-danger"}`}>
             {p.stock > 0 ? t("inStock", { amount: tq(sUnit, { n: p.stock }) }) : t("outOfStock")}
           </p>
+
+          {kits.map((k) => (
+            <p key={k.slug} className="mt-3 rounded-lg border-l-4 border-tape bg-panel p-3 text-sm">
+              <Link href={`/kit/${k.slug}`} className="font-medium underline underline-offset-4">{tk("inKit", { name: tr(k.name, locale) })}</Link>
+              {k.priceUzs === 0 && <> — {tk("free").toLowerCase()}</>}
+            </p>
+          ))}
 
           <div className="mt-6">
             <BuyBox productId={p.id} category={cat.slug} name={name} priceUzs={p.priceUzs} unit={p.unit}

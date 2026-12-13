@@ -3,7 +3,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { dbReady } from "@/db";
 import { Link } from "@/i18n/navigation";
 import { tr } from "@/lib/money";
-import { listBrands, listCategories, listProducts, parseCatalogQuery, SORTS, type CatalogQuery } from "@/server/catalog";
+import { listBrands, listCategories, listCollections, listProducts, parseCatalogQuery, SORTS, type CatalogQuery } from "@/server/catalog";
 import { ProductCard } from "@/components/product-card";
 
 type Props = {
@@ -17,7 +17,9 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
   await dbReady();
   const q = parseCatalogQuery(sp);
   const cat = q.cat ? (await listCategories()).find((c) => c.slug === q.cat) : undefined;
-  return { title: cat ? `${tr(cat.name, locale)} — shop` : `${t("title")} — shop` };
+  const col = q.col ? (await listCollections()).find((c) => c.slug === q.col) : undefined;
+  const name = cat ?? col;
+  return { title: name ? `${tr(name.name, locale)} — shop` : `${t("title")} — shop` };
 }
 
 /** Ссылка на каталог с изменёнными параметрами (страница сбрасывается). */
@@ -25,6 +27,7 @@ function href(q: CatalogQuery, patch: Partial<CatalogQuery>) {
   const n = { ...q, page: 1, ...patch };
   const query: Record<string, string | string[]> = {};
   if (n.cat) query.cat = n.cat;
+  if (n.col) query.col = n.col;
   if (n.q) query.q = n.q;
   if (n.brands.length) query.brand = n.brands.map(String);
   if (n.min != null) query.min = String(n.min);
@@ -40,9 +43,10 @@ export default async function Catalog({ params, searchParams }: Props) {
   setRequestLocale(locale);
   await dbReady();
   const q = parseCatalogQuery(sp);
-  const [t, cats, brands, result] = await Promise.all([
-    getTranslations("catalog"), listCategories(), listBrands(q.cat), listProducts(q),
+  const [t, cats, brands, result, cols] = await Promise.all([
+    getTranslations("catalog"), listCategories(), listBrands(q.cat), listProducts(q), listCollections(),
   ]);
+  const col = cols.find((c) => c.slug === q.col);
   const current = cats.find((c) => c.slug === q.cat);
   // Раздел, в котором мы сейчас: сама категория или родитель подкатегории.
   const section = current?.parentId ? cats.find((c) => c.id === current.parentId) : current;
@@ -54,6 +58,7 @@ export default async function Catalog({ params, searchParams }: Props) {
   const filters = (
     <form action={`/${locale}/catalog`} method="get" className="space-y-6" role="search" aria-label={t("filters")}>
       {q.cat && <input type="hidden" name="cat" value={q.cat} />}
+      {q.col && <input type="hidden" name="col" value={q.col} />}
       {q.sort !== "popular" && <input type="hidden" name="sort" value={q.sort} />}
       <label className="block text-sm font-medium">
         {t("search")}
@@ -97,7 +102,26 @@ export default async function Catalog({ params, searchParams }: Props) {
 
   return (
     <div className="mx-auto max-w-6xl px-4 pb-16 pt-8">
-      <h1 className="text-3xl font-semibold tracking-tight">{current ? tr(current.name, locale) : t("title")}</h1>
+      <h1 className="text-3xl font-semibold tracking-tight">
+        {current ? tr(current.name, locale) : col ? tr(col.name, locale) : t("title")}
+      </h1>
+      {current && col && <p className="mt-1 text-ink-soft">{t("inCollection", { name: tr(col.name, locale) })}</p>}
+
+      {cols.length > 0 && (
+        <nav aria-label={t("byTask")} className="-mx-4 mt-4 overflow-x-auto px-4 [scrollbar-width:none]">
+          <ul className="flex w-max items-center gap-x-4 gap-y-1 pb-1 text-sm">
+            <li className="text-ink-soft">{t("byTask")}:</li>
+            {cols.filter((c) => c.count > 0).map((c) => (
+              <li key={c.slug}>
+                <Link href={href(q, { col: q.col === c.slug ? undefined : c.slug })} aria-current={q.col === c.slug ? "true" : undefined}
+                  className="whitespace-nowrap py-1 underline decoration-grout underline-offset-4 hover:decoration-ink aria-[current=true]:font-medium aria-[current=true]:decoration-tape aria-[current=true]:decoration-2">
+                  {tr(c.name, locale)}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )}
 
       <nav aria-label={t("category")} className="-mx-4 mt-5 overflow-x-auto px-4 [scrollbar-width:none]">
         <ul className="flex w-max gap-2 pb-1">

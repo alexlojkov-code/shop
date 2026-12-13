@@ -36,6 +36,7 @@ export async function importVelanto(db: AnyDb) {
     const brandRows = await tx.select().from(s.brands).where(inArray(s.brands.name, catalog.brands.map(([n]) => n)));
     const brandId = new Map(brandRows.map((b) => [b.name, b.id]));
 
+    const productId = new Map<string, number>();
     for (const p of catalog.products as Row[]) {
       const values = {
         sku: p.sku, slug: p.slug, categoryId: catId.get(p.cat)!, brandId: brandId.get(p.brand) ?? null,
@@ -48,10 +49,31 @@ export async function importVelanto(db: AnyDb) {
       const [row] = await tx.insert(s.products).values({ ...values, stock: 500 })
         .onConflictDoUpdate({ target: s.products.sku, set: { ...values, updatedAt: new Date() } })
         .returning({ id: s.products.id });
+      productId.set(p.sku, row.id);
       await tx.delete(s.productImages).where(eq(s.productImages.productId, row.id));
       if (p.images.length) {
         await tx.insert(s.productImages).values(p.images.map((url, i) => ({ productId: row.id, url, sort: i })));
       }
+    }
+
+    for (const c of catalog.collections) {
+      const [row] = await tx.insert(s.collections).values({ slug: c.slug, name: { ru: c.ru, uz: c.uz }, sort: c.sort })
+        .onConflictDoUpdate({ target: s.collections.slug, set: { name: { ru: c.ru, uz: c.uz }, sort: c.sort } })
+        .returning({ id: s.collections.id });
+      await tx.delete(s.collectionProducts).where(eq(s.collectionProducts.collectionId, row.id));
+      const ids = [...new Set(c.skus.map((x) => productId.get(x)).filter((x): x is number => !!x))];
+      if (ids.length) {
+        await tx.insert(s.collectionProducts).values(ids.map((id, i) => ({ collectionId: row.id, productId: id, sort: i })));
+      }
+    }
+
+    for (const k of catalog.kits) {
+      const values = { slug: k.slug, name: k.name, description: k.description, priceUzs: k.price, oldPriceUzs: k.oldPrice || null, images: k.images };
+      const [row] = await tx.insert(s.kits).values(values)
+        .onConflictDoUpdate({ target: s.kits.slug, set: values })
+        .returning({ id: s.kits.id });
+      await tx.delete(s.kitItems).where(eq(s.kitItems.kitId, row.id));
+      await tx.insert(s.kitItems).values(k.items.map((it) => ({ kitId: row.id, productId: productId.get(it.sku)!, qty: it.qty })));
     }
   });
 }
@@ -60,5 +82,6 @@ export async function importVelanto(db: AnyDb) {
 export async function ensureVelanto(db: AnyDb) {
   const [{ n }] = await db.select({ n: sql<number>`count(*)::int` }).from(s.products)
     .where(inArray(s.products.sku, VELANTO_SKUS));
-  if (n < VELANTO_SKUS.length) await importVelanto(db);
+  const [{ k }] = await db.select({ k: sql<number>`count(*)::int` }).from(s.kits);
+  if (n < VELANTO_SKUS.length || k < catalog.kits.length) await importVelanto(db);
 }

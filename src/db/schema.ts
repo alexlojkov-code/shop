@@ -1,6 +1,7 @@
 import {
   pgTable, text, timestamp, boolean, integer, jsonb, pgEnum, uniqueIndex, index, serial, numeric,
 } from "drizzle-orm/pg-core";
+import { sql } from "drizzle-orm";
 
 /** Переводимое поле: всегда оба языка. */
 export type I18n = { ru: string; uz: string };
@@ -104,6 +105,38 @@ export const products = pgTable("products", {
   updatedAt: timestamp("updated_at").notNull().defaultNow(),
 }, (t) => [index("products_category_idx").on(t.categoryId)]);
 
+/** Подборки по задачам ремонта («Стены», «Полы»…): один товар может быть в нескольких. */
+export const collections = pgTable("collections", {
+  id: serial("id").primaryKey(),
+  slug: text("slug").notNull().unique(),
+  name: jsonb("name").$type<I18n>().notNull(),
+  sort: integer("sort").notNull().default(0),
+});
+
+export const collectionProducts = pgTable("collection_products", {
+  collectionId: integer("collection_id").notNull().references(() => collections.id, { onDelete: "cascade" }),
+  productId: integer("product_id").notNull().references(() => products.id, { onDelete: "cascade" }),
+  sort: integer("sort").notNull().default(0),
+}, (t) => [uniqueIndex("collection_product_unique").on(t.collectionId, t.productId)]);
+
+/** Комплект: несколько товаров вместе. price 0 — акция «бесплатно», один на покупателя. */
+export const kits = pgTable("kits", {
+  id: serial("id").primaryKey(),
+  slug: text("slug").notNull().unique(),
+  name: jsonb("name").$type<I18n>().notNull(),
+  description: jsonb("description").$type<I18n>().notNull().default({ ru: "", uz: "" }),
+  priceUzs: integer("price_uzs").notNull(),
+  oldPriceUzs: integer("old_price_uzs"),
+  images: text("images").array().notNull().default([]),
+  active: boolean("active").notNull().default(true),
+});
+
+export const kitItems = pgTable("kit_items", {
+  kitId: integer("kit_id").notNull().references(() => kits.id, { onDelete: "cascade" }),
+  productId: integer("product_id").notNull().references(() => products.id),
+  qty: integer("qty").notNull().default(1),
+}, (t) => [uniqueIndex("kit_item_unique").on(t.kitId, t.productId)]);
+
 export const productImages = pgTable("product_images", {
   id: serial("id").primaryKey(),
   productId: integer("product_id").notNull().references(() => products.id, { onDelete: "cascade" }),
@@ -181,9 +214,11 @@ export const orders = pgTable("orders", {
   deliveryAddress: text("delivery_address").notNull(),
   phone: text("phone").notNull(),
   comment: text("comment"),
+  /** Заказ по акционному комплекту; один такой заказ на покупателя (уникальный индекс). */
+  kitId: integer("kit_id"),
   createdAt: timestamp("created_at").notNull().defaultNow(),
   updatedAt: timestamp("updated_at").notNull().defaultNow(),
-});
+}, (t) => [uniqueIndex("order_kit_once").on(t.buyerId, t.kitId).where(sql`${t.kitId} is not null`)]);
 
 export const orderItems = pgTable("order_items", {
   id: serial("id").primaryKey(),

@@ -8,7 +8,7 @@ export const SORTS = ["popular", "price_asc", "price_desc", "new"] as const;
 export type Sort = (typeof SORTS)[number];
 
 export type CatalogQuery = {
-  cat?: string; brands: number[]; min?: number; max?: number; q?: string;
+  cat?: string; col?: string; brands: number[]; min?: number; max?: number; q?: string;
   inStock: boolean; sort: Sort; page: number;
 };
 
@@ -22,11 +22,13 @@ const intOrUndef = (v: string | undefined) => {
 /** Разбор адресной строки каталога: всё лишнее и кривое отбрасываем. */
 export function parseCatalogQuery(sp: Record<string, string | string[] | undefined>): CatalogQuery {
   const cat = one(sp.cat);
+  const col = one(sp.col);
   const q = one(sp.q)?.trim().slice(0, 80);
   const brandsRaw = ([] as string[]).concat(sp.brand ?? []);
   const sort = one(sp.sort) as Sort;
   return {
     cat: cat && /^[a-z0-9-]{1,40}$/.test(cat) ? cat : undefined,
+    col: col && /^[a-z0-9-]{1,60}$/.test(col) ? col : undefined,
     brands: brandsRaw.map(Number).filter((n) => Number.isInteger(n) && n > 0).slice(0, 30),
     min: intOrUndef(one(sp.min)),
     max: intOrUndef(one(sp.max)),
@@ -52,6 +54,7 @@ const likeEscape = (v: string) => v.replace(/[\\%_]/g, (m) => `\\${m}`);
 export async function listProducts(query: CatalogQuery) {
   const where: SQL[] = [eq(s.products.status, "active")];
   if (query.cat) where.push(inCategory(query.cat));
+  if (query.col) where.push(sql`exists (select 1 from collection_products cp join collections c3 on c3.id = cp.collection_id where cp.product_id = ${s.products.id} and c3.slug = ${query.col})`);
   if (query.brands.length) where.push(inArray(s.products.brandId, query.brands));
   if (query.min != null) where.push(gte(s.products.priceUzs, query.min));
   if (query.max != null) where.push(lte(s.products.priceUzs, query.max));
@@ -165,3 +168,16 @@ export async function similarProducts(productId: number, categoryId: number) {
 }
 
 export type ProductCardData = Awaited<ReturnType<typeof similarProducts>>[number];
+
+/** Подборки по задачам с числом активных товаров. */
+export async function listCollections() {
+  return db.select({
+    slug: s.collections.slug, name: s.collections.name,
+    count: sql<number>`count(${s.products.id}) filter (where ${s.products.status} = 'active')::int`,
+  })
+    .from(s.collections)
+    .leftJoin(s.collectionProducts, eq(s.collectionProducts.collectionId, s.collections.id))
+    .leftJoin(s.products, eq(s.products.id, s.collectionProducts.productId))
+    .groupBy(s.collections.id)
+    .orderBy(asc(s.collections.sort));
+}

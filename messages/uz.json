@@ -35,7 +35,12 @@
     "demoCaption": "Namunani bosing — xona sxemasidagi pol yoki devorlar darhol oʻzgaradi. Kafel va laminat haqiqiy oʻlchamda koʻrsatilgan.",
     "mm": "mm",
     "tryHint": "Namunani bosing",
-    "allCatalog": "Butun katalog"
+    "allCatalog": "Butun katalog",
+    "byTask": "Vazifa boʻyicha taʼmir",
+    "byTaskText": "Devor, pol, toʻsiq yoki hammom uchun kerakli materiallar va mahkamlagichlar bitta roʻyxatda.",
+    "kit": "Toʻplam",
+    "kitFree": "Aksiya: toʻplam bepul",
+    "kitCta": "Aksiya shartlari"
   },
   "auth": {
     "loginTitle": "Kirish",
@@ -129,7 +134,9 @@
     "next": "Keyingi",
     "pageOf": "{pages} dan {page}-sahifa",
     "perUnit": "{unit} uchun",
-    "outOfStock": "Mavjud emas"
+    "outOfStock": "Mavjud emas",
+    "byTask": "Vazifa boʻyicha",
+    "inCollection": "«{name}» toʻplami"
   },
   "product": {
     "sku": "Artikul",
@@ -232,7 +239,8 @@
       "delivering": "Yetkazilmoqda",
       "done": "Bajarildi",
       "cancelled": "Bekor qilingan"
-    }
+    },
+    "promo": "Aksiya — bepul"
   },
   "forgot": {
     "title": "Parolni tiklash",
@@ -321,5 +329,26 @@
     "unfoldLabel": "Xonaning toʻrt devori yoyilmasi",
     "tryOn": "Xonada sinab koʻrish",
     "houseSoon": "Fasad va tom — keyingi bosqich"
+  },
+  "kit": {
+    "home": "Bosh sahifa",
+    "promo": "Aksiya",
+    "kit": "Toʻplam",
+    "free": "Bepul",
+    "contents": "Tarkibi",
+    "claim": "Toʻplamni bepul olish",
+    "formTitle": "Toʻplamni qayerga olib borish kerak",
+    "object": "Obʼekt va bajariladigan ish",
+    "objectHint": "Ixtiyoriy: masalan, «kvartirada hammom gidroizolyatsiyasi». Foto va fikrni ishdan keyin yuborasiz.",
+    "already": "Siz bu toʻplamni allaqachon olgansiz — aksiya shartiga koʻra bir xaridorga bitta.",
+    "outOfStock": "Toʻplamlar tugadi. Yangi aksiyalarni kuzatib boring.",
+    "claimed": "Siz bu toʻplamni allaqachon olgansiz.",
+    "openOrder": "Buyurtmani ochish",
+    "loginFirst": "Toʻplamni olish uchun akkauntga kiring — bir xaridorga bitta toʻplam.",
+    "login": "Kirish",
+    "toCart": "Hammasini savatga",
+    "added": "Qoʻshildi — savatni ochish",
+    "addError": "Qoʻshilmadi. Sahifani yangilab, qayta urinib koʻring.",
+    "inKit": "Toʻplamga kiradi: {name}"
   }
 }
