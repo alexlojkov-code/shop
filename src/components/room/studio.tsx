@@ -311,7 +311,7 @@ function EstimatePanel({ products, token, authed }: { products: Map<number, VisP
     const p = products.get(id);
     if (!p) return [];
     const res = calcQty({ priceUzs: p.priceUzs, unit: p.unit as Unit, packSize: p.packSize, category: p.cat, name: p.name },
-      { areaM2: a.area, wallHeightM: room.h, layers: 2 });
+      { areaM2: a.area, wallHeightM: room.h, layers: 2, waste: p.waste });
     if (!res) return [];
     return [{ p, area: a.area, qty: res.qty, sum: res.qty * p.sellPrice }];
   });

@@ -3,6 +3,7 @@ import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { getUser, hasRole } from "@/lib/session";
 import { AdminError, grantAdmin, revokeAdmin } from "@/server/admins";
+import { audit } from "@/server/staff";
 
 export type AdminsState = {
   ok?: "granted" | "revoked";
@@ -19,11 +20,12 @@ async function requireAdmin() {
 }
 
 export async function addAdmin(_prev: AdminsState, form: FormData): Promise<AdminsState> {
-  await requireAdmin();
+  const me = await requireAdmin();
   const email = String(form.get("email") ?? "").trim().slice(0, 254);
   if (!z.email().safeParse(email).success) return { error: "email", email };
   try {
     const name = await grantAdmin(email);
+    await audit(me.id, "grant", "admin", null, { email: email.toLowerCase() });
     revalidatePath("/", "layout");
     return { ok: "granted", name };
   } catch (e) {
@@ -38,6 +40,7 @@ export async function removeAdmin(_prev: AdminsState, form: FormData): Promise<A
   const id = String(form.get("id") ?? "");
   try {
     await revokeAdmin(id, me.id);
+    await audit(me.id, "revoke", "admin", id);
     revalidatePath("/", "layout");
     return { ok: "revoked" };
   } catch (e) {

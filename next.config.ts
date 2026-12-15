@@ -18,6 +18,10 @@ const nextConfig: NextConfig = {
   // Миграции нужны демо-базе на Vercel (см. src/db/index.ts).
   outputFileTracingIncludes: { "/**": ["./drizzle/**/*"] },
   poweredByHeader: false,
+  // Фото товаров и файлы импорта приходят формой: до 4 МБ (предел функций Vercel — 4,5 МБ).
+  experimental: { serverActions: { bodySizeLimit: "4mb" } },
+  // Фото, загруженные из админки, лежат в Vercel Blob.
+  images: { remotePatterns: [{ protocol: "https", hostname: "*.public.blob.vercel-storage.com" }] },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },

@@ -1,3 +1,4 @@
+import { getWaste } from "@/server/site";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -102,7 +103,7 @@ export default async function ProductPage({ params }: Props) {
 
           <div className="mt-6">
             <BuyBox productId={p.id} category={cat.slug} name={name} priceUzs={p.priceUzs} unit={p.unit}
-              packSize={p.packSize} sellUnit={sUnit} sellPrice={sPrice} stock={p.stock} />
+              packSize={p.packSize} sellUnit={sUnit} sellPrice={sPrice} stock={p.stock} waste={(await getWaste())[cat.slug]} />
           </div>
 
           {surfaces.some((x) => x === "floor" || x === "wall" || x === "ceiling") ? (

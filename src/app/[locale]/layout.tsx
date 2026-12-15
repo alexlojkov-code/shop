@@ -6,6 +6,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
+import { getSiteSettings } from "@/server/site";
 import "../globals.css";
 
 const manrope = Manrope({ subsets: ["latin", "latin-ext", "cyrillic"], variable: "--font-manrope", display: "swap" });
@@ -16,10 +17,11 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: "meta" });
+  const [t, site] = await Promise.all([getTranslations({ locale, namespace: "meta" }), getSiteSettings()]);
+  const L = locale === "uz" ? "uz" : "ru";
   return {
-    title: t("title"),
-    description: t("description"),
+    title: site.seoTitle[L] || t("title"),
+    description: site.seoDescription[L] || t("description"),
     alternates: { languages: { ru: "/ru", uz: "/uz" } },
   };
 }

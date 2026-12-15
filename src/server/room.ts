@@ -4,6 +4,7 @@ import { db, schema as s } from "@/db";
 import { tr } from "@/lib/money";
 import { sellPrice, sellUnit } from "@/lib/pricing";
 import { roomSchema, type Room } from "@/lib/room";
+import { getWaste } from "@/server/site";
 import type { VisProduct } from "@/components/room/types";
 
 /** Товары для комнаты: активные, с паспортом визуализации и поверхностью пол/стена/потолок. */
@@ -15,6 +16,7 @@ export async function roomProducts(locale: "ru" | "uz"): Promise<VisProduct[]> {
     .leftJoin(s.brands, eq(s.brands.id, s.products.brandId))
     .where(eq(s.products.status, "active"))
     .orderBy(asc(s.categories.sort), asc(s.products.id));
+  const waste = await getWaste();
   return rows
     .filter(({ v }) => v.surfaces.some((x) => x === "floor" || x === "wall" || x === "ceiling"))
     .map(({ p, v, cat, brand }) => ({
@@ -23,6 +25,7 @@ export async function roomProducts(locale: "ru" | "uz"): Promise<VisProduct[]> {
       color: v.colorHex, tileW: v.tileWmm, tileH: v.tileHmm, joint: v.jointMm, gloss: Number(v.gloss), repeat: v.patternRepeatMm,
       // Фасадную краску внутрь не предлагаем.
       surfaces: cat.slug === "paint" && /фасад/i.test(p.name.ru) ? [] : v.surfaces,
+      waste: waste[cat.slug],
     }));
 }
 

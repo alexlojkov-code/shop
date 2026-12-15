@@ -9,7 +9,7 @@ import type { Unit } from "@/lib/pricing";
 
 type Props = {
   productId: number; category: string; name: string; priceUzs: number; unit: Unit; packSize: string | null;
-  sellUnit: Unit; sellPrice: number; stock: number;
+  sellUnit: Unit; sellPrice: number; stock: number; waste?: number;
 };
 
 /** Калькулятор количества + «В корзину». Цена здесь только для показа — заказ считает сервер. */
@@ -26,7 +26,7 @@ export function BuyBox(p: Props) {
   const [state, action, pending] = useActionState<CartActionState, FormData>(addToCart, null);
 
   const num = (v: string) => Number(v.replace(",", "."));
-  const res = area ? calcQty({ ...p, name: p.name }, { areaM2: num(area), wallHeightM: num(height), layers: num(layers) }) : null;
+  const res = area ? calcQty({ ...p, name: p.name }, { areaM2: num(area), wallHeightM: num(height), layers: num(layers), waste: p.waste }) : null;
   const qtyN = Math.floor(num(qty));
   const qtyOk = Number.isFinite(qtyN) && qtyN >= 1 && qtyN <= 9999;
   const field = "mt-1 block w-full rounded-lg border border-grout bg-paper px-3 py-2.5 text-base tabular-nums outline-none focus-visible:border-ink";

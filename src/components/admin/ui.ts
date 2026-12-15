@@ -1,0 +1,20 @@
+/** Общие классы интерфейса админки: сдержанно, крупные зоны нажатия, понятный фокус. */
+export const ui = {
+  h1: "text-[clamp(1.9rem,4vw,3rem)] font-extrabold leading-none tracking-[-0.04em]",
+  h2: "text-xl font-extrabold tracking-[-0.02em]",
+  lead: "mt-2 max-w-[65ch] text-ink-soft",
+  label: "block text-sm font-medium",
+  hint: "mt-1 block text-xs font-normal text-ink-soft",
+  input: "mt-1 block w-full rounded-lg border border-grout bg-paper px-3 py-2.5 text-base outline-none focus-visible:border-ink aria-[invalid=true]:border-danger",
+  select: "mt-1 block w-full rounded-lg border border-grout bg-paper px-3 py-2.5 text-base outline-none focus-visible:border-ink",
+  btn: "inline-flex items-center justify-center rounded-full bg-ink px-5 py-2.5 font-medium text-paper transition-transform duration-150 ease-out active:scale-[0.98] motion-reduce:transition-none disabled:opacity-60",
+  btnGhost: "inline-flex items-center justify-center rounded-full border border-grout px-4 py-2 text-sm font-medium transition-colors duration-150 hover:border-ink disabled:opacity-60",
+  btnDanger: "inline-flex items-center justify-center rounded-full border border-grout px-4 py-2 text-sm font-medium transition-colors duration-150 hover:border-danger hover:text-danger disabled:opacity-60",
+  card: "rounded-xl border border-grout bg-panel p-4 sm:p-5",
+  table: "w-full border-collapse text-sm",
+  th: "border-b-2 border-ink px-2 py-2 text-left font-semibold whitespace-nowrap",
+  td: "border-b border-grout px-2 py-2.5 align-top",
+  link: "font-medium underline decoration-tape decoration-2 underline-offset-4",
+  ok: "rounded-lg border border-ink/20 bg-panel p-3 text-sm",
+  err: "rounded-lg border border-danger p-3 text-sm text-danger",
+} as const;

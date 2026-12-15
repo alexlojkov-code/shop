@@ -19,7 +19,8 @@ const PAINT_L_PER_M2 = 1 / 8;             // ≈ 8 м² с литра за сл�
 const PLASTER_KG_PER_M2 = 2.5;            // фактурная штукатурка, слой ~1,5 мм
 const BRICKS_PER_M2 = 51;                 // одинарный кирпич 250×65, шов 10 мм
 
-export type CalcInput = { areaM2: number; wallHeightM?: number; layers?: number };
+/** waste — запас из админки (доля, 0.1 = 10 %); без него берём WASTE по категории. */
+export type CalcInput = { areaM2: number; wallHeightM?: number; layers?: number; waste?: number };
 export type CoverUnit = "m2" | "l" | "kg" | "strips";
 export type CalcResult = { qty: number; covers: number; coversUnit: CoverUnit; wastePct: number } | null;
 
@@ -27,7 +28,7 @@ export function calcQty(p: PricedProduct & { category: string; name?: string }, 
   const area = input.areaM2;
   if (!Number.isFinite(area) || area <= 0 || area > 100000) return null;
   if (!supportsCalc(p.category)) return null;
-  const waste = WASTE[p.category];
+  const waste = input.waste != null && Number.isFinite(input.waste) && input.waste >= 0 && input.waste <= 1 ? input.waste : WASTE[p.category];
   const need = area * (1 + waste);
   const pack = packSizeOf(p);
   const unit = sellUnit(p);

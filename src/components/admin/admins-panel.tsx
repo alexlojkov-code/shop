@@ -15,8 +15,8 @@ export function AdminsPanel({ admins, meId }: { admins: Admin[]; meId: string })
   const field = "mt-1 block w-full rounded-lg border border-grout bg-paper px-3 py-3 text-base outline-none focus-visible:border-ink aria-[invalid=true]:border-danger";
 
   return (
-    <section aria-labelledby="admins" className="mt-12">
-      <h2 id="admins" className="text-2xl font-extrabold tracking-[-0.03em]">{t("adminsTitle")}</h2>
+    <section aria-labelledby="admins">
+      <h1 id="admins" className="text-[clamp(1.9rem,4vw,3rem)] font-extrabold leading-none tracking-[-0.04em]">{t("adminsTitle")}</h1>
       <p className="mt-2 max-w-[60ch] text-ink-soft">{t("adminsIntro")}</p>
 
       <ul className="mt-6 border-t-2 border-ink">
