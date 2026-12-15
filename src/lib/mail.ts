@@ -11,7 +11,8 @@ export async function sendMail(msg: { to: string; subject: string; text: string 
   const res = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
-    body: JSON.stringify({ from: process.env.MAIL_FROM ?? "shop <onboarding@resend.dev>", to: msg.to, subject: msg.subject, text: msg.text }),
+    body: JSON.stringify({ from: process.env.MAIL_FROM ?? "Velanto <onboarding@resend.dev>", to: msg.to, subject: msg.subject, text: msg.text }),
   });
-  if (!res.ok) console.error("[mail] ошибка отправки", res.status);
+  // Без своего домена Resend отвечает 403 на любой адрес, кроме почты владельца аккаунта.
+  if (!res.ok) console.error("[mail] ошибка отправки", res.status, (await res.text().catch(() => "")).slice(0, 200));
 }

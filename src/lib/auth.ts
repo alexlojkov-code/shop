@@ -9,7 +9,9 @@ import { sendMail } from "./mail";
  * Роль (buyer/seller/admin) хранится в user.role и НЕ принимается от клиента (input: false):
  * регистрация всегда создаёт покупателя, роли выдаёт админ.
  */
-const mailConfigured = Boolean(process.env.RESEND_API_KEY);
+// Подтверждение почты обязательно, только когда у Resend свой домен (задан MAIL_FROM).
+// Без домена Resend доставляет письма лишь владельцу аккаунта — покупатели не смогли бы войти.
+const mailDomainReady = Boolean(process.env.RESEND_API_KEY && process.env.MAIL_FROM);
 
 export const auth = betterAuth({
   appName: "shop",
@@ -21,14 +23,13 @@ export const auth = betterAuth({
     enabled: true,
     minPasswordLength: 8,
     maxPasswordLength: 128,
-    // Пока почтовый сервис не подключён, подтверждение почты не обязательно (иначе никто не войдёт).
-    requireEmailVerification: mailConfigured,
+    requireEmailVerification: mailDomainReady,
     sendResetPassword: async ({ user, url }) => {
       await sendMail({ to: user.email, subject: "Сброс пароля / Parolni tiklash", text: url });
     },
   },
   emailVerification: {
-    sendOnSignUp: true,
+    sendOnSignUp: mailDomainReady,
     autoSignInAfterVerification: true,
     sendVerificationEmail: async ({ user, url }) => {
       await sendMail({ to: user.email, subject: "Подтвердите почту / Pochtani tasdiqlang", text: url });
