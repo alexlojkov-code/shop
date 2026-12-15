@@ -111,8 +111,6 @@ export default async function ProductPage({ params }: Props) {
               className="mt-6 inline-flex items-center gap-2 rounded-lg border border-ink px-4 py-2.5 font-medium hover:bg-panel">
               {tr3("tryOn")}
             </Link>
-          ) : surfaces.some((x) => x === "facade" || x === "roof" || x === "plinth") ? (
-            <p className="mt-6 text-sm text-ink-soft">{tr3("houseSoon")}</p>
           ) : null}
           {description && (
             <section className="mt-8">

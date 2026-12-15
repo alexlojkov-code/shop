@@ -111,12 +111,6 @@ const ROOMS = [
   { slug: "living", ru: "Гостиная", uz: "Mehmonxona", w: 4.2, l: 5.4, h: 2.7 },
   { slug: "hallway", ru: "Прихожая", uz: "Dahliz", w: 1.6, l: 3.2, h: 2.7 },
 ];
-const HOUSES = [
-  { slug: "one-storey", ru: "Одноэтажный дом", uz: "Bir qavatli uy", w: 10, l: 12, floors: 1, roof: "gable" },
-  { slug: "attic", ru: "Дом с мансардой", uz: "Mansardali uy", w: 9, l: 10, floors: 1.5, roof: "gable" },
-  { slug: "two-storey", ru: "Двухэтажный дом", uz: "Ikki qavatli uy", w: 10, l: 11, floors: 2, roof: "hip" },
-];
-
 const PAYMENTS: { provider: (typeof s.paymentProviderEnum.enumValues)[number]; mode: (typeof s.paymentModeEnum.enumValues)[number]; ru: string; uz: string }[] = [
   { provider: "payme", mode: "emulation", ru: "Payme", uz: "Payme" },
   { provider: "click", mode: "emulation", ru: "Click", uz: "Click" },
@@ -170,10 +164,6 @@ export async function seed(db: AnyDb, opts: { onlyIfEmpty?: boolean } = {}) {
       ...ROOMS.map((r, i) => ({
         kind: "room" as const, slug: r.slug, name: { ru: r.ru, uz: r.uz }, sort: i,
         params: { width: r.w, length: r.l, height: r.h, openings: [] },
-      })),
-      ...HOUSES.map((h, i) => ({
-        kind: "house" as const, slug: h.slug, name: { ru: h.ru, uz: h.uz }, sort: i,
-        params: { width: h.w, length: h.l, floors: h.floors, floorHeight: 3, roof: { type: h.roof, pitchDeg: 30, overhang: 0.5 }, openings: [] },
       })),
     ]).onConflictDoNothing();
 

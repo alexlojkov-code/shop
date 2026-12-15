@@ -153,7 +153,7 @@ export async function saveTemplateAction(form: FormData) {
   const me = await requireStaff("admin");
   const back = `${base()}/visualizer`;
   const id = int(form.get("id"), 1);
-  const kind = form.get("kind") === "house" ? "house" as const : "room" as const;
+  const kind = "room" as const;
   const slug = str(form.get("slug"), 60).toLowerCase();
   const name = pair(form, "name", 80);
   const sort = int(form.get("sort"), -1000, 1000) ?? 0;
@@ -164,18 +164,9 @@ export async function saveTemplateAction(form: FormData) {
   if (!SLUG.test(slug)) return go(back, { err: "slug" });
   const width = m("width", 1, 40), length = m("length", 1, 40);
   if (!name.ru || width == null || length == null) return go(back, { err: "invalid" });
-  let params: Record<string, unknown>;
-  if (kind === "room") {
-    const height = m("height", 2, 6);
-    if (height == null) return go(back, { err: "invalid" });
-    params = { width, length, height };
-  } else {
-    const floors = int(form.get("floors"), 1, 4), floorHeight = m("floorHeight", 2.4, 5);
-    const roofType = str(form.get("roofType"), 10);
-    const pitchDeg = int(form.get("pitchDeg"), 0, 60);
-    if (floors == null || floorHeight == null || pitchDeg == null || !["gable", "hip", "flat", "shed"].includes(roofType)) return go(back, { err: "invalid" });
-    params = { width, length, floors, floorHeight, roof: { type: roofType, pitchDeg: roofType === "flat" ? 0 : pitchDeg, overhang: m("overhang", 0, 2) ?? 0.5 } };
-  }
+  const height = m("height", 2, 6);
+  if (height == null) return go(back, { err: "invalid" });
+  const params: Record<string, unknown> = { width, length, height };
   return run(back, id ? "saved" : "created", async () => {
     const tid = await saveTemplate(id, { kind, slug, name, sort, params });
     await audit(me.id, id ? "update" : "create", "template", tid, { kind, slug, name, params });

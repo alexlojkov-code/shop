@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Velanto — 3D sinovli qurilish materiallari",
-    "description": "Kafel, laminat, gulqogʻoz, boʻyoq, fasad va tom. Materiallarni xarid qilishdan oldin xonada yoki uyda sinab koʻring."
+    "description": "Kafel, laminat, gulqogʻoz, boʻyoq va Knauf hamda Vetonit quruq qorishmalari. Pardozni xarid qilishdan oldin xonada sinab koʻring."
   },
   "nav": {
     "catalog": "Katalog",
@@ -19,14 +19,11 @@
     "eyebrow": "Qurilish va pardozlash materiallari · Toshkent",
     "roomTitle": "Xonani pardozlash",
     "roomText": "Pol, devor va shift: kafel, laminat, gulqogʻoz, boʻyoq.",
-    "houseTitle": "Fasad va tom",
-    "houseText": "Qoplama, suvoq, metall cherepitsa, yumshoq cherepitsa.",
     "start": "Sinab koʻrishni ochish",
-    "soon": "Uy vizualizatori 3b-bosqichda paydo boʻladi",
     "modes": "Uchta koʻrinish rejimi",
     "mode2d": "2D — devorlar yoyilmasi",
     "mode3d": "3D — erkin kamera",
-    "modeTop": "Yuqoridan — pol va tom rejasi",
+    "modeTop": "Yuqoridan — pol rejasi",
     "categories": "Turkumlar",
     "productsCount": "{count, plural, other {# ta mahsulot}}",
     "demoNote": "Velanto mahsulotlari — velanto.uz narxlari bilan; plitka, laminat va boʻyoq — sinab koʻrish uchun demo.",
@@ -82,7 +79,7 @@
     },
     "orders": "Buyurtmalar",
     "ordersEmpty": "Hozircha buyurtmalar yoʻq — katalogdan boshlang.",
-    "projects": "Saqlangan xona va uylar",
+    "projects": "Saqlangan xonalar",
     "projectsEmpty": "Hozircha saqlangan loyihalar yoʻq.",
     "orderLine": "№{id}, {date} — {total}",
     "projectLine": "Xona {w}×{l} m, {date}"
@@ -418,28 +415,15 @@
     },
     "visualizer": {
       "title": "Vizualizator",
-      "intro": "Xaridor sinab koʻrishni boshlaydigan xona va uy shablonlari hamda kalkulyatordagi kesish zaxirasi.",
+      "intro": "Xaridor sinab koʻrishni boshlaydigan xona shablonlari hamda kalkulyatordagi kesish zaxirasi.",
       "rooms": "Xonalar",
-      "houses": "Uylar",
-      "housesHint": "Fasad va tomni sinab koʻrish uchun shablonlar.",
       "newRoom": "Yangi xona",
-      "newHouse": "Yangi uy",
       "slug": "Manzil",
       "sort": "Tartib",
       "width": "Eni, m",
       "length": "Boʻyi, m",
       "height": "Balandligi, m",
-      "floors": "Qavatlar",
-      "floorHeight": "Qavat balandligi, m",
-      "roofType": "Tom",
-      "roof_gable": "Ikki nishabli",
-      "roof_hip": "Valmali",
-      "roof_shed": "Bir nishabli",
-      "roof_flat": "Tekis",
-      "pitch": "Nishab, °",
-      "overhang": "Chiqiq, m",
       "m": "m",
-      "floorsN": "{n} qavat",
       "confirmDelete": "Shablon oʻchirilsinmi? Xaridorlarning saqlangan loyihalari zarar koʻrmaydi.",
       "waste": "Kesish zaxirasi",
       "wasteIntro": "Kalkulyator maydonga necha foiz qoʻshadi. Mahsulot kartalarida va sinab koʻrishda darhol oʻzgaradi.",
@@ -805,8 +789,7 @@
     "shared": "Bu saqlangan xona. Istalganini oʻzgartiring — oʻz nusxangizni saqlamaguningizcha asl nusxa oʻzgarmaydi.",
     "meters": "{v} m",
     "unfoldLabel": "Xonaning toʻrt devori yoyilmasi",
-    "tryOn": "Xonada sinab koʻrish",
-    "houseSoon": "Fasad va tom — keyingi bosqich"
+    "tryOn": "Xonada sinab koʻrish"
   },
   "kit": {
     "home": "Bosh sahifa",
